@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "dd9dd932d3be56d080dd",
+  "position": {
+    "x": 766,
+    "y": 145,
+    "z": 10000,
+    "width": 238,
+    "height": 100,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Rotation RH"
+                }
+              },
+              "queryRef": "Mesures.Rotation RH",
+              "nativeQueryRef": "Rotation RH"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rotation RH'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

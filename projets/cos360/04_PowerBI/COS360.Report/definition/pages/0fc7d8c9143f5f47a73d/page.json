@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0fc7d8c9143f5f47a73d",
+  "displayName": "DSI | Flux et fraîcheur",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

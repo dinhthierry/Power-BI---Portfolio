@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "COS360"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8d7f02f4-2f14-40f5-a1ea-347d5fc0f396"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "96bad216816552bdad31",
+  "position": {
+    "x": 16,
+    "y": 485,
+    "z": 14000,
+    "width": 1248,
+    "height": 216,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FaitPlanAction"
+                    }
+                  },
+                  "Property": "Action"
+                }
+              },
+              "queryRef": "FaitPlanAction.Action",
+              "nativeQueryRef": "Action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FaitPlanAction"
+                    }
+                  },
+                  "Property": "Responsable"
+                }
+              },
+              "queryRef": "FaitPlanAction.Responsable",
+              "nativeQueryRef": "Responsable"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FaitPlanAction"
+                    }
+                  },
+                  "Property": "Echeance"
+                }
+              },
+              "queryRef": "FaitPlanAction.Echeance",
+              "nativeQueryRef": "Echeance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FaitPlanAction"
+                    }
+                  },
+                  "Property": "Statut"
+                }
+              },
+              "queryRef": "FaitPlanAction.Statut",
+              "nativeQueryRef": "Statut"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FaitPlanAction"
+                    }
+                  },
+                  "Property": "Indicateur"
+                }
+              },
+              "queryRef": "FaitPlanAction.Indicateur",
+              "nativeQueryRef": "Indicateur"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail • PLAN | Décisions et actions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

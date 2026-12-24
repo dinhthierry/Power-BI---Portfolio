@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "COS360"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9bcb73ee-3a1d-56da-bb53-ba95f868e5b8"
+  }
+}

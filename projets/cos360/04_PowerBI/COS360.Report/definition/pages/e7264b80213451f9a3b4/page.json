@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e7264b80213451f9a3b4",
+  "displayName": "DRH | Bilan social",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

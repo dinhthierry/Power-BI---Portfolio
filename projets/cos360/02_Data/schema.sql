@@ -1,0 +1,28 @@
+-- SQLite compatible ; jeu fictif
+CREATE TABLE IF NOT EXISTS "DimAffectation" ("Affectation" TEXT PRIMARY KEY, "Salarie" TEXT, "Site" TEXT, "FTE" REAL, "Debut" TEXT, "Fin" TEXT, "Categorie" TEXT, "Part" REAL, "ETPContractuel" REAL);
+CREATE TABLE IF NOT EXISTS "DimCompte" ("Compte" TEXT PRIMARY KEY, "Poste" TEXT, "Nature" TEXT);
+CREATE TABLE IF NOT EXISTS "DimDate" ("Date" TEXT PRIMARY KEY, "Annee" INTEGER, "Mois" INTEGER, "AnneeMois" TEXT, "Trimestre" TEXT, "Ouvre" INTEGER);
+CREATE TABLE IF NOT EXISTS "DimDomaine" ("Domaine" TEXT PRIMARY KEY, "Libelle" TEXT);
+CREATE TABLE IF NOT EXISTS "DimKPI" ("KPI" TEXT PRIMARY KEY, "groupe" TEXT, "definition" TEXT, "limites" TEXT, "responsable" TEXT);
+CREATE TABLE IF NOT EXISTS "DimPriorite" ("Priorite" TEXT PRIMARY KEY, "Libelle" TEXT);
+CREATE TABLE IF NOT EXISTS "DimSalarie" ("Salarie" TEXT PRIMARY KEY, "Debut" TEXT, "Fin" TEXT, "Categorie" TEXT, "FTE" REAL);
+CREATE TABLE IF NOT EXISTS "DimSite" ("Site" TEXT PRIMARY KEY, "Libelle" TEXT, "Region" TEXT, "Famille" TEXT, "CentreCout" TEXT, "CapaciteAutorisee" INTEGER);
+CREATE TABLE IF NOT EXISTS "DimSource" ("Source" TEXT PRIMARY KEY, "Libelle" TEXT);
+CREATE TABLE IF NOT EXISTS "DimVersion" ("Version" TEXT PRIMARY KEY, "Libelle" TEXT);
+CREATE TABLE IF NOT EXISTS "FaitActionQualite" ("Id" TEXT PRIMARY KEY, "Evenement" TEXT, "Site" TEXT, "Date" TEXT, "Echeance" TEXT, "Cloture" TEXT, "Criticite" TEXT, "Responsable" TEXT);
+CREATE TABLE IF NOT EXISTS "FaitActivite" ("Id" TEXT PRIMARY KEY, "Site" TEXT, "Date" TEXT, "Unite" TEXT, "Journees" INTEGER, "Actes" INTEGER);
+CREATE TABLE IF NOT EXISTS "FaitBudget" ("Id" TEXT PRIMARY KEY, "Site" TEXT, "Date" TEXT, "Compte" TEXT, "Version" TEXT, "Budget" REAL);
+CREATE TABLE IF NOT EXISTS "FaitCampagne" ("Id" TEXT PRIMARY KEY, "Site" TEXT, "Date" TEXT, "ChampsRequis" INTEGER, "ChampsValides" INTEGER);
+CREATE TABLE IF NOT EXISTS "FaitCapacite" ("Id" TEXT PRIMARY KEY, "Site" TEXT, "Date" TEXT, "PlacesAutorisees" INTEGER, "PlacesOuvertes" INTEGER);
+CREATE TABLE IF NOT EXISTS "FaitComptabilite" ("Id" TEXT PRIMARY KEY, "Site" TEXT, "Date" TEXT, "Compte" TEXT, "CentreCout" TEXT, "Debit" REAL, "Credit" REAL);
+CREATE TABLE IF NOT EXISTS "FaitDisponibilite" ("Id" TEXT PRIMARY KEY, "Site" TEXT, "Date" TEXT, "HeuresObservees" INTEGER, "HeuresIndisponibles" REAL);
+CREATE TABLE IF NOT EXISTS "FaitEffectif" ("Id" TEXT PRIMARY KEY, "Affectation" TEXT, "Salarie" TEXT, "Site" TEXT, "Date" TEXT, "ActifFin" INTEGER, "ETPFin" REAL, "ETPTravaille" REAL);
+CREATE TABLE IF NOT EXISTS "FaitEvenement" ("Evenement" TEXT, "Site" TEXT, "Date" TEXT, "Type" TEXT, "Gravite" TEXT);
+CREATE TABLE IF NOT EXISTS "FaitFlux" ("Id" TEXT PRIMARY KEY, "Site" TEXT, "Date" TEXT, "Source" TEXT, "Statut" TEXT, "LignesRecues" INTEGER, "Rejets" INTEGER, "Valide" INTEGER, "FraicheurH" INTEGER);
+CREATE TABLE IF NOT EXISTS "FaitMouvement" ("Id" TEXT PRIMARY KEY, "Episode" TEXT, "Site" TEXT, "Date" TEXT, "TypeMouvement" TEXT, "DureeJours" INTEGER);
+CREATE TABLE IF NOT EXISTS "FaitMouvementRH" ("Id" TEXT PRIMARY KEY, "Salarie" TEXT, "Site" TEXT, "Date" TEXT, "Type" TEXT);
+CREATE TABLE IF NOT EXISTS "FaitPaie" ("Id" TEXT PRIMARY KEY, "Affectation" TEXT, "Salarie" TEXT, "Site" TEXT, "Date" TEXT, "Rubrique" TEXT, "Montant" REAL);
+CREATE TABLE IF NOT EXISTS "FaitPlanAction" ("Id" TEXT PRIMARY KEY, "Domaine" TEXT, "Site" TEXT, "Date" TEXT, "Action" TEXT, "Responsable" TEXT, "Echeance" TEXT, "Statut" TEXT, "Indicateur" TEXT);
+CREATE TABLE IF NOT EXISTS "FaitPlanETP" ("Id" TEXT PRIMARY KEY, "Site" TEXT, "Date" TEXT, "ETPBudget" REAL);
+CREATE TABLE IF NOT EXISTS "FaitTemps" ("Id" TEXT PRIMARY KEY, "Affectation" TEXT, "Salarie" TEXT, "Site" TEXT, "Date" TEXT, "HeuresTheoriques" REAL, "HeuresAbsence" REAL, "HeuresSup" REAL, "HeuresTravaillees" REAL, "Motif" TEXT);
+CREATE TABLE IF NOT EXISTS "FaitTicket" ("Id" TEXT PRIMARY KEY, "Site" TEXT, "Date" TEXT, "Priorite" TEXT, "Service" TEXT, "SLAHeures" INTEGER, "RetablissementH" REAL, "Retabli" INTEGER, "DansSLA" INTEGER, "EligibleSLA" INTEGER);

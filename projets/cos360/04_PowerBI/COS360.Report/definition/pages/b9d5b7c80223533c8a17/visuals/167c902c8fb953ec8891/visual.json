@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "167c902c8fb953ec8891",
+  "position": {
+    "x": 16,
+    "y": 485,
+    "z": 14000,
+    "width": 1248,
+    "height": 216,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCompte"
+                    }
+                  },
+                  "Property": "Poste"
+                }
+              },
+              "queryRef": "DimCompte.Poste",
+              "nativeQueryRef": "Poste"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Charges"
+                }
+              },
+              "queryRef": "Mesures.Charges",
+              "nativeQueryRef": "Charges"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Budget charges"
+                }
+              },
+              "queryRef": "Mesures.Budget charges",
+              "nativeQueryRef": "Budget charges"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Écart charges"
+                }
+              },
+              "queryRef": "Mesures.Écart charges",
+              "nativeQueryRef": "Écart charges"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Exécution budget"
+                }
+              },
+              "queryRef": "Mesures.Exécution budget",
+              "nativeQueryRef": "Exécution budget"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail • DAF | Budget et écarts'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

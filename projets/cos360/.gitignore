@@ -1,0 +1,9 @@
+02_Data/raw/
+02_Data/valides/
+02_Data/reference/
+02_Data/rejets/
+06_Qualite/
+*.sqlite
+*.pbix
+.pbi/
+__pycache__/

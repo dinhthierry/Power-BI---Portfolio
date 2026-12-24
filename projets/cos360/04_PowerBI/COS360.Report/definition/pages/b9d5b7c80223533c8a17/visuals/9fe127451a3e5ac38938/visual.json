@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "9fe127451a3e5ac38938",
+  "position": {
+    "x": 766,
+    "y": 145,
+    "z": 10000,
+    "width": 238,
+    "height": 100,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Écart charges %"
+                }
+              },
+              "queryRef": "Mesures.Écart charges %",
+              "nativeQueryRef": "Écart charges %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Écart charges %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

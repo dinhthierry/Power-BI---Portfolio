@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ebbb334b96ab5ebe8262",
+  "position": {
+    "x": 766,
+    "y": 145,
+    "z": 10000,
+    "width": 238,
+    "height": 100,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "ETP budgétés"
+                }
+              },
+              "queryRef": "Mesures.ETP budgétés",
+              "nativeQueryRef": "ETP budgétés"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ETP budgétés'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

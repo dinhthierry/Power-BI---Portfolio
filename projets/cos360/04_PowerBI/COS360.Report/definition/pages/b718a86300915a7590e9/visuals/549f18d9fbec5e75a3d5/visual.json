@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "549f18d9fbec5e75a3d5",
+  "position": {
+    "x": 16,
+    "y": 255,
+    "z": 12000,
+    "width": 620,
+    "height": 220,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDomaine"
+                    }
+                  },
+                  "Property": "Libelle"
+                }
+              },
+              "queryRef": "DimDomaine.Libelle",
+              "nativeQueryRef": "Libelle"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Actions ouvertes"
+                }
+              },
+              "queryRef": "Mesures.Actions ouvertes",
+              "nativeQueryRef": "Actions ouvertes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Actions ouvertes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
