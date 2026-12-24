@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "dc79bfa1ef3c59efb7cb",
+  "position": {
+    "x": 16,
+    "y": 485,
+    "z": 14000,
+    "width": 1248,
+    "height": 216,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSite"
+                    }
+                  },
+                  "Property": "Site"
+                }
+              },
+              "queryRef": "DimSite.Site",
+              "nativeQueryRef": "Site"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSite"
+                    }
+                  },
+                  "Property": "Famille"
+                }
+              },
+              "queryRef": "DimSite.Famille",
+              "nativeQueryRef": "Famille"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Écart charges"
+                }
+              },
+              "queryRef": "Mesures.Écart charges",
+              "nativeQueryRef": "Écart charges"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Absentéisme"
+                }
+              },
+              "queryRef": "Mesures.Absentéisme",
+              "nativeQueryRef": "Absentéisme"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Occupation"
+                }
+              },
+              "queryRef": "Mesures.Occupation",
+              "nativeQueryRef": "Occupation"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail • DG | Comparaison sites'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

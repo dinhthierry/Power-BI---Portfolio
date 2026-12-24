@@ -1,0 +1,3030 @@
+{
+  "name": "COS360",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "fr-FR",
+    "sourceQueryCulture": "fr-FR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "DimAffectation",
+        "lineageTag": "0433d7a1-2dad-5425-a2ec-2770c8d9c996",
+        "columns": [
+          {
+            "name": "Affectation",
+            "dataType": "string",
+            "sourceColumn": "Affectation",
+            "summarizeBy": "none",
+            "lineageTag": "8d1027bf-b24c-5c6d-8b77-d58ec9feb4d8",
+            "isKey": true
+          },
+          {
+            "name": "Salarie",
+            "dataType": "string",
+            "sourceColumn": "Salarie",
+            "summarizeBy": "none",
+            "lineageTag": "627e1a54-1583-5be9-85e0-603ed492f71e"
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "3b205d7b-59da-5210-a121-adebbb8fbe21"
+          },
+          {
+            "name": "FTE",
+            "dataType": "double",
+            "sourceColumn": "FTE",
+            "summarizeBy": "none",
+            "lineageTag": "be3b7839-a80f-5957-a7ff-0923f971021a",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Debut",
+            "dataType": "dateTime",
+            "sourceColumn": "Debut",
+            "summarizeBy": "none",
+            "lineageTag": "4599f0cc-098e-5f3a-ba94-d792b6f5e107",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Fin",
+            "dataType": "dateTime",
+            "sourceColumn": "Fin",
+            "summarizeBy": "none",
+            "lineageTag": "abaf0af7-6805-5e25-98bf-6d38278c0efd",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Categorie",
+            "dataType": "string",
+            "sourceColumn": "Categorie",
+            "summarizeBy": "none",
+            "lineageTag": "cefb124c-8322-5935-905f-251c566258b6"
+          },
+          {
+            "name": "Part",
+            "dataType": "double",
+            "sourceColumn": "Part",
+            "summarizeBy": "none",
+            "lineageTag": "4a2fb60b-2791-58bf-8399-951304941fa5",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ETPContractuel",
+            "dataType": "double",
+            "sourceColumn": "ETPContractuel",
+            "summarizeBy": "none",
+            "lineageTag": "a1996bdd-69ae-5616-98e8-080340a2cbf7",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimAffectation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"DimAffectation.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Affectation\", type text}, {\"Salarie\", type text}, {\"Site\", type text}, {\"FTE\", type number}, {\"Debut\", type date}, {\"Fin\", type date}, {\"Categorie\", type text}, {\"Part\", type number}, {\"ETPContractuel\", type number}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "isHidden": true
+      },
+      {
+        "name": "DimCompte",
+        "lineageTag": "6ecd0403-8e91-54a6-8be6-88c54782cfce",
+        "columns": [
+          {
+            "name": "Compte",
+            "dataType": "string",
+            "sourceColumn": "Compte",
+            "summarizeBy": "none",
+            "lineageTag": "624908dd-8caf-5518-9f36-f257ac821e7b",
+            "isKey": true
+          },
+          {
+            "name": "Poste",
+            "dataType": "string",
+            "sourceColumn": "Poste",
+            "summarizeBy": "none",
+            "lineageTag": "9bb48286-62a1-5317-9d32-4d953142ef36"
+          },
+          {
+            "name": "Nature",
+            "dataType": "string",
+            "sourceColumn": "Nature",
+            "summarizeBy": "none",
+            "lineageTag": "683ea16c-aea6-53a8-aad4-c0c4b1f6100a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCompte",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"DimCompte.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Compte\", type text}, {\"Poste\", type text}, {\"Nature\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "lineageTag": "325c04c2-66f7-5a1a-854d-c36e021d7e39",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "ea69cce1-cd51-5926-a743-7c0ccd336b0c",
+            "isKey": true,
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Annee",
+            "dataType": "int64",
+            "sourceColumn": "Annee",
+            "summarizeBy": "none",
+            "lineageTag": "67c03eaa-a0cc-5639-b949-d5c785a24474"
+          },
+          {
+            "name": "Mois",
+            "dataType": "int64",
+            "sourceColumn": "Mois",
+            "summarizeBy": "none",
+            "lineageTag": "3326b221-b967-59a1-b5c2-e913e9eaa320"
+          },
+          {
+            "name": "AnneeMois",
+            "dataType": "string",
+            "sourceColumn": "AnneeMois",
+            "summarizeBy": "none",
+            "lineageTag": "d6743557-fd58-5aa0-8571-d6ca44a964fb"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "string",
+            "sourceColumn": "Trimestre",
+            "summarizeBy": "none",
+            "lineageTag": "d65faa77-8e32-5315-b89b-bd0afc4df7f4"
+          },
+          {
+            "name": "Ouvre",
+            "dataType": "int64",
+            "sourceColumn": "Ouvre",
+            "summarizeBy": "none",
+            "lineageTag": "cee168fd-7423-554c-a363-38c0133983cb"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"DimDate.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Date\", type date}, {\"Annee\", Int64.Type}, {\"Mois\", Int64.Type}, {\"AnneeMois\", type text}, {\"Trimestre\", type text}, {\"Ouvre\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "DimDomaine",
+        "lineageTag": "fcaeb68d-963f-5cd9-aadb-a1dd4782dc25",
+        "columns": [
+          {
+            "name": "Domaine",
+            "dataType": "string",
+            "sourceColumn": "Domaine",
+            "summarizeBy": "none",
+            "lineageTag": "ce549c17-865e-56b8-81a8-e9be55dfa540",
+            "isKey": true
+          },
+          {
+            "name": "Libelle",
+            "dataType": "string",
+            "sourceColumn": "Libelle",
+            "summarizeBy": "none",
+            "lineageTag": "511fb7ad-0d44-56c2-a2b2-88f4d0d2723f"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDomaine",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"DimDomaine.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Domaine\", type text}, {\"Libelle\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "DimKPI",
+        "lineageTag": "a8141f7b-ec68-57ac-88bc-3a1879fe496a",
+        "columns": [
+          {
+            "name": "KPI",
+            "dataType": "string",
+            "sourceColumn": "KPI",
+            "summarizeBy": "none",
+            "lineageTag": "bc4df24f-1009-5437-8221-817131858851",
+            "isKey": true
+          },
+          {
+            "name": "groupe",
+            "dataType": "string",
+            "sourceColumn": "groupe",
+            "summarizeBy": "none",
+            "lineageTag": "ea9746a9-919c-5e62-b628-1e77273ba074"
+          },
+          {
+            "name": "definition",
+            "dataType": "string",
+            "sourceColumn": "definition",
+            "summarizeBy": "none",
+            "lineageTag": "5f29fdc0-816f-5aea-ac11-5a58fc04b8e3"
+          },
+          {
+            "name": "limites",
+            "dataType": "string",
+            "sourceColumn": "limites",
+            "summarizeBy": "none",
+            "lineageTag": "b664c2a7-8a8e-567c-9925-37a92becabeb"
+          },
+          {
+            "name": "responsable",
+            "dataType": "string",
+            "sourceColumn": "responsable",
+            "summarizeBy": "none",
+            "lineageTag": "a465424d-c3ab-5d02-9f26-66b50aecf250"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimKPI",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"DimKPI.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"KPI\", type text}, {\"groupe\", type text}, {\"definition\", type text}, {\"limites\", type text}, {\"responsable\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "DimPriorite",
+        "lineageTag": "60e46d17-b260-5b12-bea5-fc2bbb4e9175",
+        "columns": [
+          {
+            "name": "Priorite",
+            "dataType": "string",
+            "sourceColumn": "Priorite",
+            "summarizeBy": "none",
+            "lineageTag": "b3fd544d-da28-5d5d-84d8-b415c456f7e6",
+            "isKey": true
+          },
+          {
+            "name": "Libelle",
+            "dataType": "string",
+            "sourceColumn": "Libelle",
+            "summarizeBy": "none",
+            "lineageTag": "12384ecb-9d3c-55d9-b907-9d391c7fcbc9"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimPriorite",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"DimPriorite.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Priorite\", type text}, {\"Libelle\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "DimSalarie",
+        "lineageTag": "0a602efe-717c-5e04-ad94-ec6af875acc4",
+        "columns": [
+          {
+            "name": "Salarie",
+            "dataType": "string",
+            "sourceColumn": "Salarie",
+            "summarizeBy": "none",
+            "lineageTag": "7e421ac6-004e-5370-b38b-3f931896020c",
+            "isKey": true
+          },
+          {
+            "name": "Debut",
+            "dataType": "dateTime",
+            "sourceColumn": "Debut",
+            "summarizeBy": "none",
+            "lineageTag": "90851528-f9d8-5105-9894-89e0fa51330d",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Fin",
+            "dataType": "dateTime",
+            "sourceColumn": "Fin",
+            "summarizeBy": "none",
+            "lineageTag": "0071f963-ede9-5e37-b7e5-dc7bdf911648",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Categorie",
+            "dataType": "string",
+            "sourceColumn": "Categorie",
+            "summarizeBy": "none",
+            "lineageTag": "991dc770-892f-5708-ad20-91f6bd61cf65"
+          },
+          {
+            "name": "FTE",
+            "dataType": "double",
+            "sourceColumn": "FTE",
+            "summarizeBy": "none",
+            "lineageTag": "9f6cb9e5-e6c1-5e1c-a4f9-c9f9419a3c9e",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimSalarie",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"DimSalarie.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Salarie\", type text}, {\"Debut\", type date}, {\"Fin\", type date}, {\"Categorie\", type text}, {\"FTE\", type number}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "isHidden": true
+      },
+      {
+        "name": "DimSite",
+        "lineageTag": "1df24e94-0943-5251-b56a-fb26c6541e2c",
+        "columns": [
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "8916f5f6-c502-5d53-b595-922ef0f644aa",
+            "isKey": true
+          },
+          {
+            "name": "Libelle",
+            "dataType": "string",
+            "sourceColumn": "Libelle",
+            "summarizeBy": "none",
+            "lineageTag": "b6503f2d-406e-5050-a151-61b841e6103e"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "summarizeBy": "none",
+            "lineageTag": "a4f7e9c5-f1d1-5fe9-982d-f25b54fd9ef4"
+          },
+          {
+            "name": "Famille",
+            "dataType": "string",
+            "sourceColumn": "Famille",
+            "summarizeBy": "none",
+            "lineageTag": "6cfce552-9cdb-551e-a00e-ec898ac02e6f"
+          },
+          {
+            "name": "CentreCout",
+            "dataType": "string",
+            "sourceColumn": "CentreCout",
+            "summarizeBy": "none",
+            "lineageTag": "9b402ff4-ed08-57c9-b308-7f4e995c86ab"
+          },
+          {
+            "name": "CapaciteAutorisee",
+            "dataType": "int64",
+            "sourceColumn": "CapaciteAutorisee",
+            "summarizeBy": "none",
+            "lineageTag": "f02532f5-7393-572c-8491-660acf959095"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimSite",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"DimSite.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Site\", type text}, {\"Libelle\", type text}, {\"Region\", type text}, {\"Famille\", type text}, {\"CentreCout\", type text}, {\"CapaciteAutorisee\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "DimSource",
+        "lineageTag": "b2a8b7ad-674e-5342-b668-43d3073e8b40",
+        "columns": [
+          {
+            "name": "Source",
+            "dataType": "string",
+            "sourceColumn": "Source",
+            "summarizeBy": "none",
+            "lineageTag": "e895839b-ddf5-54df-b8cb-eb3efcdd180c",
+            "isKey": true
+          },
+          {
+            "name": "Libelle",
+            "dataType": "string",
+            "sourceColumn": "Libelle",
+            "summarizeBy": "none",
+            "lineageTag": "749c323e-8331-5f4a-b212-2bbcead280fa"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimSource",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"DimSource.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Source\", type text}, {\"Libelle\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "DimVersion",
+        "lineageTag": "b5b66616-bbd1-502d-8d66-2fe9bde23ffc",
+        "columns": [
+          {
+            "name": "Version",
+            "dataType": "string",
+            "sourceColumn": "Version",
+            "summarizeBy": "none",
+            "lineageTag": "a8b6dc65-ba85-536d-b0db-6ff092e2bf8a",
+            "isKey": true
+          },
+          {
+            "name": "Libelle",
+            "dataType": "string",
+            "sourceColumn": "Libelle",
+            "summarizeBy": "none",
+            "lineageTag": "0e2a503b-9fad-575f-a36e-6f8709cf4eee"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimVersion",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"DimVersion.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Version\", type text}, {\"Libelle\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitActionQualite",
+        "lineageTag": "e4f2649d-8d2f-551c-804e-248764e21894",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "57666bef-52ee-5ff9-83c0-dc7fdf06ba8d",
+            "isHidden": true
+          },
+          {
+            "name": "Evenement",
+            "dataType": "string",
+            "sourceColumn": "Evenement",
+            "summarizeBy": "none",
+            "lineageTag": "03c6991e-044d-5762-a936-7acc5a2b6b6d"
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "3eadaad8-13f0-51b2-b3f6-c33dc7b0a622"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "18bf7628-e2d4-5b04-bf50-3eee08423674",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Echeance",
+            "dataType": "dateTime",
+            "sourceColumn": "Echeance",
+            "summarizeBy": "none",
+            "lineageTag": "46dee7c3-41da-5b28-8470-73f4dc68827e",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Cloture",
+            "dataType": "dateTime",
+            "sourceColumn": "Cloture",
+            "summarizeBy": "none",
+            "lineageTag": "8f07fae6-7b9e-5f88-a7dd-a7e63a2eb1b3",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Criticite",
+            "dataType": "string",
+            "sourceColumn": "Criticite",
+            "summarizeBy": "none",
+            "lineageTag": "72f8f981-60a6-5049-912e-e1c493135864"
+          },
+          {
+            "name": "Responsable",
+            "dataType": "string",
+            "sourceColumn": "Responsable",
+            "summarizeBy": "none",
+            "lineageTag": "d61fe7d6-48db-5e36-8cad-9556b2a3c3ea"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitActionQualite",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitActionQualite.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Evenement\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"Echeance\", type date}, {\"Cloture\", type date}, {\"Criticite\", type text}, {\"Responsable\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitActivite",
+        "lineageTag": "110c918b-67e4-533e-899c-e904e100d7f7",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "256cc6f9-8b21-5612-a917-8ca3675c1147",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "3665ffd6-079a-5c08-a463-525a65416023"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "901c6b6b-a46e-5bb2-978c-e462a278e1a8",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Unite",
+            "dataType": "string",
+            "sourceColumn": "Unite",
+            "summarizeBy": "none",
+            "lineageTag": "3d17bf9c-a469-531e-870c-c315877af964"
+          },
+          {
+            "name": "Journees",
+            "dataType": "int64",
+            "sourceColumn": "Journees",
+            "summarizeBy": "none",
+            "lineageTag": "e3081cc1-dfc2-5750-b3ab-78dca28a14ca"
+          },
+          {
+            "name": "Actes",
+            "dataType": "int64",
+            "sourceColumn": "Actes",
+            "summarizeBy": "none",
+            "lineageTag": "63debf22-8ce8-5783-9255-c6dce5b6bcba"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitActivite",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitActivite.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"Unite\", type text}, {\"Journees\", Int64.Type}, {\"Actes\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitBudget",
+        "lineageTag": "7fba84d4-0291-58fa-82f7-447e4302e68d",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "4b6410db-3e12-5dc1-b724-ab22d8df64a1",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "7969406a-e0f5-5071-b645-efb761e74afc"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "1d57812b-f1d6-52ac-bf81-9263f05475e7",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Compte",
+            "dataType": "string",
+            "sourceColumn": "Compte",
+            "summarizeBy": "none",
+            "lineageTag": "7d78b4e2-2f84-5bb5-b8d8-380e7fa6661a"
+          },
+          {
+            "name": "Version",
+            "dataType": "string",
+            "sourceColumn": "Version",
+            "summarizeBy": "none",
+            "lineageTag": "4af6b595-7b3d-55d8-8eac-f364b642db76"
+          },
+          {
+            "name": "Budget",
+            "dataType": "double",
+            "sourceColumn": "Budget",
+            "summarizeBy": "none",
+            "lineageTag": "c51cd59e-e5f0-5723-8137-1946612200cd",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitBudget",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitBudget.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"Compte\", type text}, {\"Version\", type text}, {\"Budget\", type number}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitCampagne",
+        "lineageTag": "e5add09d-8881-5ba8-8835-5e384eb2e7a2",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "ccb178d5-76f0-5d9f-8d42-b5be636ac48b",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "852033bc-315b-5167-9b3c-3eebef81ec2e"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "560c8ba3-b372-5e24-9b91-2282ec5175d2",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "ChampsRequis",
+            "dataType": "int64",
+            "sourceColumn": "ChampsRequis",
+            "summarizeBy": "none",
+            "lineageTag": "ad480399-6d58-563d-a459-d5a9676ffe11"
+          },
+          {
+            "name": "ChampsValides",
+            "dataType": "int64",
+            "sourceColumn": "ChampsValides",
+            "summarizeBy": "none",
+            "lineageTag": "fd4734cf-a710-565b-86f9-77be9aa790fa"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitCampagne",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitCampagne.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"ChampsRequis\", Int64.Type}, {\"ChampsValides\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitCapacite",
+        "lineageTag": "2d0e3a26-c9fa-5f55-89ee-ad079e512b5b",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "edf28034-e11b-5d87-b6de-037142c3cb5d",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "a466da18-6931-52ec-bab8-75418dcf63f6"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "8e0eec57-b487-5bff-9ef7-9075fd2fe955",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "PlacesAutorisees",
+            "dataType": "int64",
+            "sourceColumn": "PlacesAutorisees",
+            "summarizeBy": "none",
+            "lineageTag": "c56c936f-8b34-5afb-94f1-3818d713d997"
+          },
+          {
+            "name": "PlacesOuvertes",
+            "dataType": "int64",
+            "sourceColumn": "PlacesOuvertes",
+            "summarizeBy": "none",
+            "lineageTag": "2516b93c-1f26-57fc-ad31-bc5da16ae034"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitCapacite",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitCapacite.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"PlacesAutorisees\", Int64.Type}, {\"PlacesOuvertes\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitComptabilite",
+        "lineageTag": "8a7f38a1-22fc-50f3-845a-9f67e76a1d45",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "6299ec8b-60fe-597f-96cc-a86454a88637",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "1f7f84a4-02af-561c-acf0-a6b977dc6431"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "d5b03f8d-89d5-53a0-b06e-c26fd2ba12a6",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Compte",
+            "dataType": "string",
+            "sourceColumn": "Compte",
+            "summarizeBy": "none",
+            "lineageTag": "09d8a3a3-6c12-5b6e-a11b-c06690fc06f3"
+          },
+          {
+            "name": "CentreCout",
+            "dataType": "string",
+            "sourceColumn": "CentreCout",
+            "summarizeBy": "none",
+            "lineageTag": "d4882635-b7bb-576b-82da-6715cc7f9af0"
+          },
+          {
+            "name": "Debit",
+            "dataType": "double",
+            "sourceColumn": "Debit",
+            "summarizeBy": "none",
+            "lineageTag": "a23ab61d-3039-5fd7-bfc7-be9887ee0c2d",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Credit",
+            "dataType": "double",
+            "sourceColumn": "Credit",
+            "summarizeBy": "none",
+            "lineageTag": "9e7b36bf-a19a-5e82-a567-ae61dca0abd9",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitComptabilite",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitComptabilite.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"Compte\", type text}, {\"CentreCout\", type text}, {\"Debit\", type number}, {\"Credit\", type number}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitDisponibilite",
+        "lineageTag": "d3427c5a-2a57-5660-89fb-e58875c44b9b",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "05589422-2192-5234-83fd-fdbf118cb1ab",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "0fda4711-2e36-5bc8-9450-08420efbf459"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "278d960d-a06d-5055-84ad-621ecb770231",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "HeuresObservees",
+            "dataType": "int64",
+            "sourceColumn": "HeuresObservees",
+            "summarizeBy": "none",
+            "lineageTag": "00a05b9f-a82f-5bcf-ad42-9b10668e871a"
+          },
+          {
+            "name": "HeuresIndisponibles",
+            "dataType": "double",
+            "sourceColumn": "HeuresIndisponibles",
+            "summarizeBy": "none",
+            "lineageTag": "845c1702-9272-5d64-a7bd-3a9ed0c15352",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitDisponibilite",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitDisponibilite.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"HeuresObservees\", Int64.Type}, {\"HeuresIndisponibles\", type number}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitEffectif",
+        "lineageTag": "986e2547-1086-5a23-b476-1a0ea1286aa0",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "51b35609-1b4e-5939-b8e5-e92440a29f4e",
+            "isHidden": true
+          },
+          {
+            "name": "Affectation",
+            "dataType": "string",
+            "sourceColumn": "Affectation",
+            "summarizeBy": "none",
+            "lineageTag": "ab4fb5ce-d532-5361-a6fe-6c25f26f7683",
+            "isHidden": true
+          },
+          {
+            "name": "Salarie",
+            "dataType": "string",
+            "sourceColumn": "Salarie",
+            "summarizeBy": "none",
+            "lineageTag": "ae505b80-e927-5dfa-8976-4a7c94654a2e",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "24e57c16-a58f-5ac2-8309-a08548f82ae7"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "f2fd977d-a736-544e-8d56-439780417f56",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "ActifFin",
+            "dataType": "int64",
+            "sourceColumn": "ActifFin",
+            "summarizeBy": "none",
+            "lineageTag": "29420a11-f7aa-572f-9e99-edbd1943d7be"
+          },
+          {
+            "name": "ETPFin",
+            "dataType": "double",
+            "sourceColumn": "ETPFin",
+            "summarizeBy": "none",
+            "lineageTag": "a74920a7-319b-531c-acab-990f6f8c31b9",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ETPTravaille",
+            "dataType": "double",
+            "sourceColumn": "ETPTravaille",
+            "summarizeBy": "none",
+            "lineageTag": "a0ab47d2-432d-5e41-bcad-99e7c8d01410",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitEffectif",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitEffectif.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Affectation\", type text}, {\"Salarie\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"ActifFin\", Int64.Type}, {\"ETPFin\", type number}, {\"ETPTravaille\", type number}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitEvenement",
+        "lineageTag": "267e3d0e-2b56-5b04-bc75-24ac86f95eb1",
+        "columns": [
+          {
+            "name": "Evenement",
+            "dataType": "string",
+            "sourceColumn": "Evenement",
+            "summarizeBy": "none",
+            "lineageTag": "cea63888-ec62-54f7-b547-33b26ee19211"
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "84bc10be-3b36-520c-b8c1-1a91d1aa8480"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "1c62ce64-e718-55a0-95c1-d17ea47a958b",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Type",
+            "dataType": "string",
+            "sourceColumn": "Type",
+            "summarizeBy": "none",
+            "lineageTag": "b9701c56-5525-5419-82c8-fe784497ff3b"
+          },
+          {
+            "name": "Gravite",
+            "dataType": "string",
+            "sourceColumn": "Gravite",
+            "summarizeBy": "none",
+            "lineageTag": "8d3f19f7-fa7d-59ae-809f-29b70fc0880b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitEvenement",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitEvenement.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Evenement\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"Type\", type text}, {\"Gravite\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitFlux",
+        "lineageTag": "4038c2d7-6330-567f-a81e-6bb85d015628",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "e05ef943-c100-52d4-8741-dc1fe8722e4d",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "ff150297-1218-53d7-abc0-5935bb8d1fd0"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "f84ba01f-7efb-5658-94d1-5255d1c647a4",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Source",
+            "dataType": "string",
+            "sourceColumn": "Source",
+            "summarizeBy": "none",
+            "lineageTag": "ccc3b9f9-26ef-530a-8ce6-4285cdd2c2b7"
+          },
+          {
+            "name": "Statut",
+            "dataType": "string",
+            "sourceColumn": "Statut",
+            "summarizeBy": "none",
+            "lineageTag": "6487aed8-7567-511b-a142-72867896b44e"
+          },
+          {
+            "name": "LignesRecues",
+            "dataType": "int64",
+            "sourceColumn": "LignesRecues",
+            "summarizeBy": "none",
+            "lineageTag": "14278227-1a73-5b6e-8329-0bdc04b12fb2"
+          },
+          {
+            "name": "Rejets",
+            "dataType": "int64",
+            "sourceColumn": "Rejets",
+            "summarizeBy": "none",
+            "lineageTag": "0a46856b-66f3-5e2a-9fc0-b35831e1a9b4"
+          },
+          {
+            "name": "Valide",
+            "dataType": "int64",
+            "sourceColumn": "Valide",
+            "summarizeBy": "none",
+            "lineageTag": "bf6189cb-995c-5355-a563-7c54d368266e"
+          },
+          {
+            "name": "FraicheurH",
+            "dataType": "int64",
+            "sourceColumn": "FraicheurH",
+            "summarizeBy": "none",
+            "lineageTag": "299c3732-6bd6-5a15-9744-68da6f39edec"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitFlux",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitFlux.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"Source\", type text}, {\"Statut\", type text}, {\"LignesRecues\", Int64.Type}, {\"Rejets\", Int64.Type}, {\"Valide\", Int64.Type}, {\"FraicheurH\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitMouvement",
+        "lineageTag": "64b9b042-70cd-5017-b3f5-0d44e408e2bb",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "36c633ad-e07d-56e9-bb1b-ed7236aab4cc",
+            "isHidden": true
+          },
+          {
+            "name": "Episode",
+            "dataType": "string",
+            "sourceColumn": "Episode",
+            "summarizeBy": "none",
+            "lineageTag": "2ac932dd-fd51-5c47-a794-fc389b5b4b9c"
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "08be18b6-a9e2-592a-88c2-1781d9558067"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "e0547ba7-69de-5993-8a73-9d93d2989ccb",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "TypeMouvement",
+            "dataType": "string",
+            "sourceColumn": "TypeMouvement",
+            "summarizeBy": "none",
+            "lineageTag": "58293e67-7030-5168-a2bf-d5b6abcdcdd1"
+          },
+          {
+            "name": "DureeJours",
+            "dataType": "int64",
+            "sourceColumn": "DureeJours",
+            "summarizeBy": "none",
+            "lineageTag": "8e067892-1347-5777-805e-f3bfb1476a79"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitMouvement",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitMouvement.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Episode\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"TypeMouvement\", type text}, {\"DureeJours\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitMouvementRH",
+        "lineageTag": "73a5670c-f00f-54f1-a0d8-9a5f888512b6",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "7d551fa8-bc96-5f8a-bc9a-b19d26d97cd2",
+            "isHidden": true
+          },
+          {
+            "name": "Salarie",
+            "dataType": "string",
+            "sourceColumn": "Salarie",
+            "summarizeBy": "none",
+            "lineageTag": "581cbe77-84f9-5a4d-ac6e-5fb730977b99",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "88b7dc62-9e88-5d2b-a7df-d2b6f7860385"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "0795d681-5d57-5b8b-98ab-47d50b969d3c",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Type",
+            "dataType": "string",
+            "sourceColumn": "Type",
+            "summarizeBy": "none",
+            "lineageTag": "094b6f73-e6a7-56dc-856e-1065d1abdab6"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitMouvementRH",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitMouvementRH.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Salarie\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"Type\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitPaie",
+        "lineageTag": "c774d8b1-2a22-5a34-8628-2690b007b895",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "cd21be06-0827-5c2c-ab87-141feb7619d6",
+            "isHidden": true
+          },
+          {
+            "name": "Affectation",
+            "dataType": "string",
+            "sourceColumn": "Affectation",
+            "summarizeBy": "none",
+            "lineageTag": "3cbfb74d-359b-5d03-9206-50a15481ec6a",
+            "isHidden": true
+          },
+          {
+            "name": "Salarie",
+            "dataType": "string",
+            "sourceColumn": "Salarie",
+            "summarizeBy": "none",
+            "lineageTag": "dad0393f-0e67-50c4-86eb-8b6ce285b01d",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "0a831041-1576-570d-b59d-fbe64aa45848"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "c87b2a3f-c138-5393-8bd7-76a4c52d09a7",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Rubrique",
+            "dataType": "string",
+            "sourceColumn": "Rubrique",
+            "summarizeBy": "none",
+            "lineageTag": "5e67cc0d-8bae-5444-86c8-3c5397186adf"
+          },
+          {
+            "name": "Montant",
+            "dataType": "double",
+            "sourceColumn": "Montant",
+            "summarizeBy": "none",
+            "lineageTag": "f6dd2e0e-dcbe-5034-9223-22c95d9152b9",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitPaie",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitPaie.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Affectation\", type text}, {\"Salarie\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"Rubrique\", type text}, {\"Montant\", type number}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitPlanAction",
+        "lineageTag": "d6522eb8-0e50-5b65-a112-b975913b7bb4",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "9af03e60-2b9e-56be-af6c-461aca7ebccc",
+            "isHidden": true
+          },
+          {
+            "name": "Domaine",
+            "dataType": "string",
+            "sourceColumn": "Domaine",
+            "summarizeBy": "none",
+            "lineageTag": "f6477dcf-dd91-5ec1-ade2-1e9c1f931b30"
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "314aa73f-4c8a-5040-9c6c-57e9e3f35f88"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "fd0436ec-9708-5c4f-9d6a-240614979c0a",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Action",
+            "dataType": "string",
+            "sourceColumn": "Action",
+            "summarizeBy": "none",
+            "lineageTag": "1dec418c-84f9-5b7e-8ca4-2a2084c78dd1"
+          },
+          {
+            "name": "Responsable",
+            "dataType": "string",
+            "sourceColumn": "Responsable",
+            "summarizeBy": "none",
+            "lineageTag": "e4d25e4f-3d26-535c-9fc9-09292879ab9d"
+          },
+          {
+            "name": "Echeance",
+            "dataType": "dateTime",
+            "sourceColumn": "Echeance",
+            "summarizeBy": "none",
+            "lineageTag": "21cc6ca0-8c64-56c7-ae7e-bb275c3d8226",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Statut",
+            "dataType": "string",
+            "sourceColumn": "Statut",
+            "summarizeBy": "none",
+            "lineageTag": "21920194-4ca1-5884-92c2-99ebc49246fc"
+          },
+          {
+            "name": "Indicateur",
+            "dataType": "string",
+            "sourceColumn": "Indicateur",
+            "summarizeBy": "none",
+            "lineageTag": "6211ec82-4068-51ca-ab12-390f4dabe51d"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitPlanAction",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitPlanAction.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Domaine\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"Action\", type text}, {\"Responsable\", type text}, {\"Echeance\", type date}, {\"Statut\", type text}, {\"Indicateur\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitPlanETP",
+        "lineageTag": "ce983b1e-be85-5132-8114-94316dc69b71",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "e66ae77f-0300-5a17-8280-1dca8f05dadf",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "f44a86e7-50a5-537b-87e5-2ba72196e107"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "e133a66a-b5d0-52a3-9b67-e8fafffb5d93",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "ETPBudget",
+            "dataType": "double",
+            "sourceColumn": "ETPBudget",
+            "summarizeBy": "none",
+            "lineageTag": "2d84529b-1d0f-5883-b5e2-1ce6503fb5fb",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitPlanETP",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitPlanETP.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"ETPBudget\", type number}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitTemps",
+        "lineageTag": "c1ea64a2-6b29-5e50-b79d-baf1b568e344",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "32decfdb-68e4-5ffd-a0ac-ecca67b420d1",
+            "isHidden": true
+          },
+          {
+            "name": "Affectation",
+            "dataType": "string",
+            "sourceColumn": "Affectation",
+            "summarizeBy": "none",
+            "lineageTag": "2523ebd1-f94b-54ca-b82d-45739c55c1ae",
+            "isHidden": true
+          },
+          {
+            "name": "Salarie",
+            "dataType": "string",
+            "sourceColumn": "Salarie",
+            "summarizeBy": "none",
+            "lineageTag": "5d8ad498-bc29-5a1f-80a1-ce78700e6c3f",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "9b3fa86a-bf1b-5eb5-b889-6ad5a9b1f32a"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "d3938af0-55eb-5388-9922-19539b724afd",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "HeuresTheoriques",
+            "dataType": "double",
+            "sourceColumn": "HeuresTheoriques",
+            "summarizeBy": "none",
+            "lineageTag": "33b03dc5-70e3-546f-b6c5-fba341bc68f9",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "HeuresAbsence",
+            "dataType": "double",
+            "sourceColumn": "HeuresAbsence",
+            "summarizeBy": "none",
+            "lineageTag": "0e937010-b004-5bf3-9a90-976e97176197",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "HeuresSup",
+            "dataType": "double",
+            "sourceColumn": "HeuresSup",
+            "summarizeBy": "none",
+            "lineageTag": "90e09d53-34e2-59a4-95b5-cd2c346a20c2",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "HeuresTravaillees",
+            "dataType": "double",
+            "sourceColumn": "HeuresTravaillees",
+            "summarizeBy": "none",
+            "lineageTag": "f6de88ac-533f-5205-979d-4727f0309df1",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Motif",
+            "dataType": "string",
+            "sourceColumn": "Motif",
+            "summarizeBy": "none",
+            "lineageTag": "6dc97ae0-42dd-52eb-a714-78c64fd5aadf"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitTemps",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitTemps.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Affectation\", type text}, {\"Salarie\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"HeuresTheoriques\", type number}, {\"HeuresAbsence\", type number}, {\"HeuresSup\", type number}, {\"HeuresTravaillees\", type number}, {\"Motif\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "FaitTicket",
+        "lineageTag": "07311f7f-ae1f-565e-ac83-30fa7fb25e83",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "string",
+            "sourceColumn": "Id",
+            "summarizeBy": "none",
+            "lineageTag": "4cb03fc7-5db4-5324-a634-87b7a2e3dfd4",
+            "isHidden": true
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "02c17cfe-c80e-57bd-bf15-39179e32433b"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "14d9fdcd-d939-506e-983b-40a459f35b20",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Priorite",
+            "dataType": "string",
+            "sourceColumn": "Priorite",
+            "summarizeBy": "none",
+            "lineageTag": "cc909b15-04a2-5671-8953-cb3b369be213"
+          },
+          {
+            "name": "Service",
+            "dataType": "string",
+            "sourceColumn": "Service",
+            "summarizeBy": "none",
+            "lineageTag": "d3bbc261-f003-5fce-891e-3f54274f1dda"
+          },
+          {
+            "name": "SLAHeures",
+            "dataType": "int64",
+            "sourceColumn": "SLAHeures",
+            "summarizeBy": "none",
+            "lineageTag": "a7129200-cfae-5b8a-a647-4a72ae9a4f6e"
+          },
+          {
+            "name": "RetablissementH",
+            "dataType": "double",
+            "sourceColumn": "RetablissementH",
+            "summarizeBy": "none",
+            "lineageTag": "d91fc15a-6108-585f-898b-560cb419d3c5",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Retabli",
+            "dataType": "int64",
+            "sourceColumn": "Retabli",
+            "summarizeBy": "none",
+            "lineageTag": "ccc2c533-af81-5c03-9a1f-215cc0c071d1"
+          },
+          {
+            "name": "DansSLA",
+            "dataType": "int64",
+            "sourceColumn": "DansSLA",
+            "summarizeBy": "none",
+            "lineageTag": "544b6079-fc0b-549b-baf8-54699fc92699"
+          },
+          {
+            "name": "EligibleSLA",
+            "dataType": "int64",
+            "sourceColumn": "EligibleSLA",
+            "summarizeBy": "none",
+            "lineageTag": "509039b8-a7f5-57e3-8d41-dd37c48e81f3"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FaitTicket",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(DataRoot & \"\\\" & \"FaitTicket.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "  Nullables = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "  Typed = Table.TransformColumnTypes(Nullables, {{\"Id\", type text}, {\"Site\", type text}, {\"Date\", type date}, {\"Priorite\", type text}, {\"Service\", type text}, {\"SLAHeures\", Int64.Type}, {\"RetablissementH\", type number}, {\"Retabli\", Int64.Type}, {\"DansSLA\", Int64.Type}, {\"EligibleSLA\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Mesures",
+        "lineageTag": "02d1da09-fe83-56d8-8725-09f2b571b52a",
+        "columns": [
+          {
+            "name": "Support",
+            "sourceColumn": "Support",
+            "dataType": "string",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Mesures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Support = text], {{\"KPI\"}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Date arrêtée",
+            "expression": "MIN(MAX(DimDate[Date]), DATE(2026,11,30))",
+            "formatString": "dd/MM/yyyy",
+            "description": "Date de fin de sélection, plafonnée à la dernière clôture. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DG",
+            "lineageTag": "42198f85-c4f1-53f8-acf6-26ac4107ebab"
+          },
+          {
+            "name": "Charges",
+            "expression": "CALCULATE(SUM(FaitComptabilite[Debit])-SUM(FaitComptabilite[Credit]), DimCompte[Nature]=\"Charge\")",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Débit net des crédits, comptes de charges. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "637e0dd4-f279-5a39-833a-360f6b3c680a"
+          },
+          {
+            "name": "Produits",
+            "expression": "CALCULATE(SUM(FaitComptabilite[Credit])-SUM(FaitComptabilite[Debit]), DimCompte[Nature]=\"Produit\")",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Crédit net des débits, comptes de produits. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "46eb70bd-3416-5ef7-baf6-e12558ccd3d3"
+          },
+          {
+            "name": "Résultat",
+            "expression": "[Produits]-[Charges]",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Produits moins charges. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "5b6e820a-09a6-554d-952c-a0fa7fe371f9"
+          },
+          {
+            "name": "Budget charges",
+            "expression": "CALCULATE(SUM(FaitBudget[Budget]),DimCompte[Nature]=\"Charge\",DimVersion[Version]=\"BUD\",KEEPFILTERS(DimDate[Date]<=DATE(2026,11,30)))",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Budget initial des charges sur la période sélectionnée. Budget BUD uniquement ; exclut REV et scénario 2027.",
+            "displayFolder": "Finance",
+            "lineageTag": "b0747c38-eab0-5cca-9f62-30eee4efd07c"
+          },
+          {
+            "name": "Budget révisé charges",
+            "expression": "CALCULATE(SUM(FaitBudget[Budget]),DimCompte[Nature]=\"Charge\",DimVersion[Version]=\"REV\",KEEPFILTERS(DimDate[Date]<=DATE(2026,11,30)))",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Budget révisé des charges. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "be33fe6c-984a-55c1-8657-553c5e3dfb02"
+          },
+          {
+            "name": "Budget scénario 2027",
+            "expression": "CALCULATE(SUM(FaitBudget[Budget]),DimCompte[Nature]=\"Charge\",DimVersion[Version]=\"2027\")",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Hypothèse 2027, sans réalisation. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "b8b4cee1-197d-5b62-b23f-23eec5f1042b"
+          },
+          {
+            "name": "Écart charges",
+            "expression": "VAR B=[Budget charges] VAR A=[Charges] RETURN IF(ISBLANK(B)||ISBLANK(A),BLANK(),A-B)",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Réalisé moins budget initial ; positif = dépassement. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "eac72f34-c1be-5605-9470-7c96d552e299"
+          },
+          {
+            "name": "Écart charges %",
+            "expression": "DIVIDE([Écart charges],ABS([Budget charges]))",
+            "formatString": "0.0%",
+            "description": "Écart charges / valeur absolue du budget. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "62b60fcb-34c6-5bdc-aa0a-0e9d8bb80223"
+          },
+          {
+            "name": "Exécution budget",
+            "expression": "DIVIDE([Charges],[Budget charges])",
+            "formatString": "0.0%",
+            "description": "Charges / budget initial. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "c015e681-6d12-56e0-b367-fc133c9a311f"
+          },
+          {
+            "name": "Intérim",
+            "expression": "CALCULATE([Charges],DimCompte[Compte]=\"621\")",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Coût intérim comptable Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "5d086505-da46-55cb-9cea-5bd5610a164b"
+          },
+          {
+            "name": "Personnel GL",
+            "expression": "CALCULATE([Charges],DimCompte[Compte]=\"641\")",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Charges de personnel comparables à la paie Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "c38abd65-4ece-5615-ab1b-9dc0252bee19"
+          },
+          {
+            "name": "Provisions",
+            "expression": "CALCULATE([Charges],DimCompte[Compte]=\"681\")",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Provisions hors paie Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "b3af787f-5d6d-5a0b-8fc2-1ff0b8f3ddbd"
+          },
+          {
+            "name": "Écart paie GL",
+            "expression": "[Personnel GL]-[Coût employeur]",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Compte 641 moins paie : brut et cotisations. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "36d0fac9-061f-5ae0-b90b-255adbe1a368"
+          },
+          {
+            "name": "Coût par journée",
+            "expression": "DIVIDE(CALCULATE([Charges], DimSite[CapaciteAutorisee]>0),[Journées])",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Charges des seuls sites hébergeurs / journées réalisées. Non comparable entre familles différentes.",
+            "displayFolder": "Finance",
+            "lineageTag": "d81a1cf0-26a3-5ac9-bb70-33c15d4001ef"
+          },
+          {
+            "name": "Charges YTD",
+            "expression": "CALCULATE([Charges],DATESYTD(DimDate[Date]))",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Charges cumulées de janvier au dernier jour filtré. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "6b916cc2-b34d-57a6-b021-8c98e0ee802f"
+          },
+          {
+            "name": "Charges N-1",
+            "expression": "CALCULATE([Charges],SAMEPERIODLASTYEAR(DimDate[Date]))",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Charges de la période équivalente un an avant. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "dd8bb380-da97-59db-a41c-e275e5ebcbe1"
+          },
+          {
+            "name": "Variation charges N-1",
+            "expression": "DIVIDE([Charges]-[Charges N-1],[Charges N-1])",
+            "formatString": "0.0%",
+            "description": "Variation des charges sur période équivalente. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Finance",
+            "lineageTag": "b3e39ed0-01ee-53fe-9029-970b3635775b"
+          },
+          {
+            "name": "Projection annuelle",
+            "expression": "VAR a=MAX(DimDate[Annee]) VAR cutoff=MIN(MAX(DimDate[Date]),DATE(2026,11,30)) VAR m=MONTH(cutoff) VAR y=CALCULATE([Charges],FILTER(ALL(DimDate),DimDate[Date]>=DATE(a,1,1)&&DimDate[Date]<=cutoff)) RETURN IF(a<=2026&&YEAR(cutoff)=a,DIVIDE(y,m)*12)",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Projection mécanique de charges annuelle à partir du cumul réalisé. Scénario linéaire non prédictif ; utiliser un seul exercice.",
+            "displayFolder": "Finance",
+            "lineageTag": "5e0c75f0-4842-547f-99e4-09205d376651"
+          },
+          {
+            "name": "Coût employeur",
+            "expression": "SUM(FaitPaie[Montant])",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0 \"€\"",
+            "description": "Brut + cotisations employeur. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "8d941807-b07c-5b80-a482-fa7cd3c9e82b"
+          },
+          {
+            "name": "Heures théoriques",
+            "expression": "SUM(FaitTemps[HeuresTheoriques])",
+            "formatString": "#,0.00",
+            "description": "Temps théorique proratisé aux affectations Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "dd3cbbf9-d066-596a-aeae-2dcaced2b2d0"
+          },
+          {
+            "name": "Heures absence",
+            "expression": "SUM(FaitTemps[HeuresAbsence])",
+            "formatString": "#,0.00",
+            "description": "Heures absentes incluses Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "ada6fcde-65f2-5ce0-9902-d5e540e20c5a"
+          },
+          {
+            "name": "Heures supplémentaires",
+            "expression": "SUM(FaitTemps[HeuresSup])",
+            "formatString": "#,0.00",
+            "description": "Heures au-delà du temps théorique Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "d1295fff-bf02-56b2-b9ea-56f33525aac3"
+          },
+          {
+            "name": "Heures travaillées",
+            "expression": "SUM(FaitTemps[HeuresTravaillees])",
+            "formatString": "#,0.00",
+            "description": "Temps théorique moins absence plus heures sup Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "b8e7b574-fc02-5063-8027-927ac18011f3"
+          },
+          {
+            "name": "Absentéisme",
+            "expression": "DIVIDE([Heures absence],[Heures théoriques])",
+            "formatString": "0.0%",
+            "description": "Heures absentes sur heures théoriques. Absences codées « incluses » dans la simulation, hors autres motifs.",
+            "displayFolder": "RH",
+            "lineageTag": "9c1326bc-f146-565b-bf4e-9928ff545ef6"
+          },
+          {
+            "name": "Effectif à date",
+            "expression": "VAR d=MAX(FaitEffectif[Date]) RETURN CALCULATE(DISTINCTCOUNT(FaitEffectif[Salarie]),FaitEffectif[Date]=d,FaitEffectif[ActifFin]=1)",
+            "formatString": "#,0",
+            "description": "Salariés distincts actifs fin du dernier mois disponible. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "2b185112-d811-568a-abaa-e324b25d015c"
+          },
+          {
+            "name": "ETP contractuels",
+            "expression": "VAR d=MAX(FaitEffectif[Date]) RETURN CALCULATE(SUM(FaitEffectif[ETPFin]),FaitEffectif[Date]=d)",
+            "formatString": "#,0.00",
+            "description": "Somme des ETP contractuels actifs à la fin du dernier mois. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "c9c0e3bc-9a10-548f-9798-b5db6f48c0d0"
+          },
+          {
+            "name": "ETP travaillés",
+            "expression": "AVERAGEX(VALUES(DimDate[AnneeMois]),CALCULATE(SUM(FaitEffectif[ETPTravaille])))",
+            "formatString": "#,0.00",
+            "description": "Moyenne des ETP travaillés mensuels (heures travaillées / référence temps plein). Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "19736542-dfb7-5d42-8e8e-3ab2377c91aa"
+          },
+          {
+            "name": "ETP budgétés",
+            "expression": "AVERAGEX(VALUES(DimDate[AnneeMois]), CALCULATE(SUM(FaitPlanETP[ETPBudget])))",
+            "formatString": "#,0.00",
+            "description": "ETP budgétés moyens mensuels. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "79613382-928a-5f2a-9720-46e7bbd6c1a4"
+          },
+          {
+            "name": "Écart ETP",
+            "expression": "[ETP travaillés]-[ETP budgétés]",
+            "formatString": "#,0.00",
+            "description": "ETP travaillés moins ETP budgétés. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "1decb022-9944-52c8-a16c-67841fb5be4c"
+          },
+          {
+            "name": "Entrées RH",
+            "expression": "CALCULATE(DISTINCTCOUNT(FaitMouvementRH[Id]),FaitMouvementRH[Type]=\"Entrée\")",
+            "formatString": "#,0",
+            "description": "Entrées pendant la période. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "7b0dde7f-cdb0-5204-8138-2a64894aab72"
+          },
+          {
+            "name": "Sorties RH",
+            "expression": "CALCULATE(DISTINCTCOUNT(FaitMouvementRH[Id]),FaitMouvementRH[Type]=\"Sortie\")",
+            "formatString": "#,0",
+            "description": "Sorties pendant la période. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "RH",
+            "lineageTag": "acbe6d6f-733c-56d8-b7f4-231e7ccbae52"
+          },
+          {
+            "name": "Rotation RH",
+            "expression": "DIVIDE(([Entrées RH]+[Sorties RH])/2,AVERAGEX(VALUES(DimDate[AnneeMois]),CALCULATE([Effectif à date])))",
+            "formatString": "0.0%",
+            "description": "Demi-somme entrées/sorties rapportée à effectif moyen fin de mois. Non annualisé.",
+            "displayFolder": "RH",
+            "lineageTag": "78e06769-d118-550f-83c2-eb49f7b90734"
+          },
+          {
+            "name": "Places-jours",
+            "expression": "SUM(FaitCapacite[PlacesOuvertes])",
+            "formatString": "#,0",
+            "description": "Somme des places ouvertes chaque jour. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "db638601-34a5-5c71-b1dd-1b7c1742b7e8"
+          },
+          {
+            "name": "Places-jours autorisées",
+            "expression": "SUM(FaitCapacite[PlacesAutorisees])",
+            "formatString": "#,0",
+            "description": "Somme des capacités autorisées quotidiennes. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "7fd06412-8fb2-5433-88f1-d8f7e36f1951"
+          },
+          {
+            "name": "Journées",
+            "expression": "SUM(FaitActivite[Journees])",
+            "formatString": "#,0",
+            "description": "Journées d’hébergement réalisées. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "8a6e4d2c-f73a-59c6-bc01-23d9c4a5360e"
+          },
+          {
+            "name": "Occupation",
+            "expression": "DIVIDE([Journées],[Places-jours])",
+            "formatString": "0.0%",
+            "description": "Journées réalisées / places-jours ouvertes. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "8e1f7751-b43f-5046-8bce-62bb42c26e00"
+          },
+          {
+            "name": "Occupation autorisée",
+            "expression": "DIVIDE([Journées],[Places-jours autorisées])",
+            "formatString": "0.0%",
+            "description": "Journées rapportées aux places-jours autorisées. Ne remplace pas l’occupation réelle en cas de fermeture.",
+            "displayFolder": "Activité",
+            "lineageTag": "b9af8cf8-f484-5319-a659-5387c43acafd"
+          },
+          {
+            "name": "Places ouvertes à date",
+            "expression": "VAR d=MAX(FaitCapacite[Date]) RETURN CALCULATE(SUM(FaitCapacite[PlacesOuvertes]),FaitCapacite[Date]=d)",
+            "formatString": "#,0",
+            "description": "Places ouvertes au dernier jour sélectionné. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "62093df6-cc67-52eb-a6c7-59768289481a"
+          },
+          {
+            "name": "Actes ambulatoires",
+            "expression": "CALCULATE(SUM(FaitActivite[Actes]),FaitActivite[Unite]=\"Acte\")",
+            "formatString": "#,0",
+            "description": "Nombre de actes uniquement, sans somme hétérogène. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "8407313f-7086-5c8b-8e51-907c667b76fe"
+          },
+          {
+            "name": "Séances formation",
+            "expression": "CALCULATE(SUM(FaitActivite[Actes]),FaitActivite[Unite]=\"Séance\")",
+            "formatString": "#,0",
+            "description": "Nombre de séances uniquement, sans somme hétérogène. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "d0a52ada-44d9-520e-9b1d-815134cb8640"
+          },
+          {
+            "name": "Accompagnements",
+            "expression": "CALCULATE(SUM(FaitActivite[Actes]),FaitActivite[Unite]=\"Accompagnement\")",
+            "formatString": "#,0",
+            "description": "Nombre de accompagnements uniquement, sans somme hétérogène. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "d74c76e0-47cc-5d4e-84e8-91f75669237a"
+          },
+          {
+            "name": "Admissions",
+            "expression": "CALCULATE(DISTINCTCOUNT(FaitMouvement[Episode]),FaitMouvement[TypeMouvement]=\"Admission\")",
+            "formatString": "#,0",
+            "description": "Épisodes distincts de type Admission, transferts exclus des admissions. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "fe8e609c-df25-555d-837a-b6d79dfcbdde"
+          },
+          {
+            "name": "Sorties",
+            "expression": "CALCULATE(DISTINCTCOUNT(FaitMouvement[Episode]),FaitMouvement[TypeMouvement]=\"Sortie\")",
+            "formatString": "#,0",
+            "description": "Épisodes distincts de type Sortie, transferts exclus des admissions. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "0aa0efc1-0df9-5469-a7d9-31e12da44286"
+          },
+          {
+            "name": "Transferts",
+            "expression": "CALCULATE(DISTINCTCOUNT(FaitMouvement[Episode]),FaitMouvement[TypeMouvement]=\"Transfert\")",
+            "formatString": "#,0",
+            "description": "Épisodes distincts de type Transfert, transferts exclus des admissions. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "bd3013f2-67bb-5f18-ba04-d15295be133e"
+          },
+          {
+            "name": "Durée séjour",
+            "expression": "CALCULATE(AVERAGE(FaitMouvement[DureeJours]),FaitMouvement[TypeMouvement]=\"Sortie\")",
+            "formatString": "#,0.00",
+            "description": "Durée moyenne des épisodes sortis, jours. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Activité",
+            "lineageTag": "04c8415a-ae9b-5002-9aa0-30371eaabd96"
+          },
+          {
+            "name": "Événements",
+            "expression": "DISTINCTCOUNT(FaitEvenement[Evenement])",
+            "formatString": "#,0",
+            "description": "Dossiers distincts, tous types. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Qualité",
+            "lineageTag": "6508fd2a-5e11-599d-b9f8-81d041589576"
+          },
+          {
+            "name": "Événements graves",
+            "expression": "CALCULATE([Événements],FaitEvenement[Gravite]=\"Grave\",FaitEvenement[Type]=\"Événement\")",
+            "formatString": "#,0",
+            "description": "Signalements distincts de type événement grave. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Qualité",
+            "lineageTag": "59a98bbf-601a-52ba-956b-81c85e3f2abf"
+          },
+          {
+            "name": "Réclamations",
+            "expression": "CALCULATE([Événements],FaitEvenement[Type]=\"Réclamation\")",
+            "formatString": "#,0",
+            "description": "Dossiers de réclamation distincts. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Qualité",
+            "lineageTag": "9340f511-1d34-5e8f-b475-29d5449bdae9"
+          },
+          {
+            "name": "Actions",
+            "expression": "DISTINCTCOUNT(FaitActionQualite[Id])",
+            "formatString": "#,0",
+            "description": "Actions distinctes de la cohorte ouverte dans la période. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Qualité",
+            "lineageTag": "8ee0d527-fa7f-5f6d-89ef-c9dcb97ed84f"
+          },
+          {
+            "name": "Critiques en retard",
+            "expression": "VAR d=[Date arrêtée] RETURN CALCULATE(COUNTROWS(FaitActionQualite),REMOVEFILTERS(DimDate),FaitActionQualite[Date]<=d,FaitActionQualite[Echeance]<d,FaitActionQualite[Criticite]=\"Critique\",ISBLANK(FaitActionQualite[Cloture])||FaitActionQualite[Cloture]>d)",
+            "formatString": "#,0",
+            "description": "Actions critiques échues et ouvertes à date ; cumul historique. Référence date d’arrêté ; simulation, pas une alerte réglementaire.",
+            "displayFolder": "Qualité",
+            "lineageTag": "f6310b97-ad2c-538b-b40c-5bfe015cb62c"
+          },
+          {
+            "name": "Clôture à temps",
+            "expression": "VAR d=[Date arrêtée] VAR due=CALCULATE(COUNTROWS(FaitActionQualite),FaitActionQualite[Echeance]<=d) VAR ok=CALCULATE(COUNTROWS(FaitActionQualite),FILTER(FaitActionQualite,FaitActionQualite[Echeance]<=d && NOT ISBLANK(FaitActionQualite[Cloture]) && FaitActionQualite[Cloture]<=FaitActionQualite[Echeance])) RETURN DIVIDE(ok,due)",
+            "formatString": "0.0%",
+            "description": "Actions dues clôturées au plus tard à échéance / actions dues, cohorte ouverte période. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Qualité",
+            "lineageTag": "f6a2bca3-2d06-57e4-aba9-b8e0422231fe"
+          },
+          {
+            "name": "Complétude campagne",
+            "expression": "DIVIDE(SUM(FaitCampagne[ChampsValides]),SUM(FaitCampagne[ChampsRequis]))",
+            "formatString": "0.0%",
+            "description": "Champs requis valides / champs requis applicables. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "Qualité",
+            "lineageTag": "f305b3bd-9fca-58ec-a441-e3203b5437bc"
+          },
+          {
+            "name": "Tickets",
+            "expression": "DISTINCTCOUNT(FaitTicket[Id])",
+            "formatString": "#,0",
+            "description": "Tickets ouverts dans la période. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DSI",
+            "lineageTag": "04805cf4-8a0c-5493-ac45-372956dbc781"
+          },
+          {
+            "name": "P1 P2",
+            "expression": "CALCULATE([Tickets],DimPriorite[Priorite] IN {\"P1\",\"P2\"})",
+            "formatString": "#,0",
+            "description": "Tickets P1 et P2. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DSI",
+            "lineageTag": "220c8407-7a2a-5b34-9e05-ff3ecb472144"
+          },
+          {
+            "name": "SLA",
+            "expression": "DIVIDE(SUM(FaitTicket[DansSLA]),SUM(FaitTicket[EligibleSLA]))",
+            "formatString": "0.0%",
+            "description": "Tickets éligibles rétablis dans les délais / tickets éligibles. Ouvert non échu exclu ; ouvert échu inclus comme échec à fin novembre 2026.",
+            "displayFolder": "DSI",
+            "lineageTag": "8546680d-a473-5f93-a425-812720486eab"
+          },
+          {
+            "name": "Délai médian h",
+            "expression": "MEDIAN(FaitTicket[RetablissementH])",
+            "formatString": "#,0.00",
+            "description": "Médiane rétablissement en heures parmi les tickets rétablis. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DSI",
+            "lineageTag": "84da65c8-502a-5fea-b0b0-a0536676150b"
+          },
+          {
+            "name": "Backlog au 30 nov",
+            "expression": "CALCULATE([Tickets],FaitTicket[Retabli]=0)",
+            "formatString": "#,0",
+            "description": "Tickets de la cohorte encore ouverts à la date d’arrêté fixe (30/11/2026). Ne représente pas un stock historique.",
+            "displayFolder": "DSI",
+            "lineageTag": "32561875-9fb6-5d61-90c0-2fdd198ad527"
+          },
+          {
+            "name": "Disponibilité",
+            "expression": "VAR total=SUM(FaitDisponibilite[HeuresObservees]) RETURN IF(total>0,1-DIVIDE(SUM(FaitDisponibilite[HeuresIndisponibles]),total))",
+            "formatString": "0.0%",
+            "description": "1 – heures indisponibles / heures suivies. Disponibilité simulée, ne découle pas des tickets.",
+            "displayFolder": "DSI",
+            "lineageTag": "5347189a-d2b3-5346-9138-e1e085c9249d"
+          },
+          {
+            "name": "Flux attendus",
+            "expression": "COUNTROWS(FaitFlux)",
+            "formatString": "#,0",
+            "description": "Nombre de couples site/mois/source planifiés dans le journal. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DSI",
+            "lineageTag": "1f439944-49c0-5c42-bcd4-ee71b4cb4605"
+          },
+          {
+            "name": "Flux valides",
+            "expression": "SUM(FaitFlux[Valide])",
+            "formatString": "#,0",
+            "description": "Lots valides. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DSI",
+            "lineageTag": "17d08238-d25f-524e-9458-a912fa6ffd3a"
+          },
+          {
+            "name": "Réussite des flux",
+            "expression": "DIVIDE([Flux valides],[Flux attendus])",
+            "formatString": "0.0%",
+            "description": "Lots valides / lots attendus. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DSI",
+            "lineageTag": "b316e541-811a-5a9d-b1ea-8ccd8c40f5f1"
+          },
+          {
+            "name": "Rejets flux",
+            "expression": "SUM(FaitFlux[Rejets])",
+            "formatString": "#,0",
+            "description": "Lignes rejetées enregistrées par les flux. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DSI",
+            "lineageTag": "60c06361-4f5b-57b2-bca8-7919c701c91c"
+          },
+          {
+            "name": "Fraîcheur max h",
+            "expression": "MAX(FaitFlux[FraicheurH])",
+            "formatString": "#,0",
+            "description": "Âge maximal parmi les lots de la période en heures. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DSI",
+            "lineageTag": "b6bbd7cc-820d-5836-89a6-7528df3e8177"
+          },
+          {
+            "name": "Couverture site flux",
+            "expression": "VAR d=MAX(FaitFlux[Date]) VAR sitesAtt=COUNTROWS(DimSite) VAR nsrc=COUNTROWS(DimSource) VAR ok=CALCULATE(SUM(FaitFlux[Valide]),FaitFlux[Date]=d) RETURN DIVIDE(ok,sitesAtt*nsrc)",
+            "formatString": "0.0%",
+            "description": "Couples site/source valides à la dernière clôture / couples attendus. Couverture des flux, pas taux de sites tous flux complets.",
+            "displayFolder": "DSI",
+            "lineageTag": "a0b6aa04-ba6c-54d5-8411-b58c9fab3229"
+          },
+          {
+            "name": "Taux rejets flux",
+            "expression": "DIVIDE([Rejets flux],SUM(FaitFlux[LignesRecues]))",
+            "formatString": "0.0%",
+            "description": "Lignes rejetées / reçues. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DSI",
+            "lineageTag": "417325b5-7452-5567-8b9e-f7aa7e2282ca"
+          },
+          {
+            "name": "Actions ouvertes",
+            "expression": "CALCULATE(COUNTROWS(FaitPlanAction),FaitPlanAction[Statut]=\"Ouvert\")",
+            "formatString": "#,0",
+            "description": "Actions de pilotage ouvertes dans le plan fictif. Périmètre sélectionné ; démonstration fictive.",
+            "displayFolder": "DG",
+            "lineageTag": "2d3060b2-30f2-5c76-80dd-b9f635f02737"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "c398925e-2719-597f-a10f-81c083dd147a",
+        "fromTable": "FaitActionQualite",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "5fb83d52-2e62-58bd-955b-4a616e30de10",
+        "fromTable": "FaitActionQualite",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "efeda70f-724b-5cce-9e47-e1516d0a0bde",
+        "fromTable": "FaitActivite",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "e7161d54-49ad-5e58-9e63-5d85b71cbb4a",
+        "fromTable": "FaitActivite",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "0de6beee-ae58-536d-8aa9-98c3ada02d20",
+        "fromTable": "FaitBudget",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "36c3309c-de26-551e-957e-582a693e849b",
+        "fromTable": "FaitBudget",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "a6e807db-b761-565e-98ef-9cc18a29730b",
+        "fromTable": "FaitBudget",
+        "fromColumn": "Compte",
+        "toTable": "DimCompte",
+        "toColumn": "Compte",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "301f7fc0-da86-5c40-9ea8-aeec867940fc",
+        "fromTable": "FaitBudget",
+        "fromColumn": "Version",
+        "toTable": "DimVersion",
+        "toColumn": "Version",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "c1cd48c8-c4ac-5cf8-8821-721ac68372e0",
+        "fromTable": "FaitCampagne",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "d1bdbd0d-43a2-5ab8-bc2f-f6eb399d3721",
+        "fromTable": "FaitCampagne",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "53f60eee-85ab-531b-876d-31494d95a510",
+        "fromTable": "FaitCapacite",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "46d5232a-d960-5b9e-a56e-0bcf3cf90034",
+        "fromTable": "FaitCapacite",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "1ed9703a-3e58-539f-8ab8-6988d79ecc2c",
+        "fromTable": "FaitComptabilite",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "55191ade-ba2a-5f9d-959a-f3ff4e7e20b9",
+        "fromTable": "FaitComptabilite",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "0ffe338e-63ce-563a-a4c8-346237ff09ac",
+        "fromTable": "FaitComptabilite",
+        "fromColumn": "Compte",
+        "toTable": "DimCompte",
+        "toColumn": "Compte",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "f0ad4198-19e0-5a0b-9c55-f633738ee292",
+        "fromTable": "FaitDisponibilite",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "42ec74d0-464c-596a-9554-32ced92a2429",
+        "fromTable": "FaitDisponibilite",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "484c5ca2-5ea7-5dde-8833-39ad9ffef139",
+        "fromTable": "FaitEffectif",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "e1f2c465-0ca7-5cf6-9845-50baf00679fb",
+        "fromTable": "FaitEffectif",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "7433cb3e-7f0a-58e9-a40c-9f314eac02d7",
+        "fromTable": "FaitEffectif",
+        "fromColumn": "Affectation",
+        "toTable": "DimAffectation",
+        "toColumn": "Affectation",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "1791c213-1920-5e5b-b101-21fc8f592ed0",
+        "fromTable": "FaitEffectif",
+        "fromColumn": "Salarie",
+        "toTable": "DimSalarie",
+        "toColumn": "Salarie",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "328264dd-9501-5c8d-a864-ee8f89998754",
+        "fromTable": "FaitEvenement",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "0e9e687d-b94b-5bae-ae03-bccfdbd895d3",
+        "fromTable": "FaitEvenement",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "ea5015c3-5754-5951-98d8-4ebba173700d",
+        "fromTable": "FaitFlux",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "f15a7dfe-f25b-5a4a-86df-7dd077ad02fc",
+        "fromTable": "FaitFlux",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "640bc759-ba5e-5e23-9855-42c8cead29e1",
+        "fromTable": "FaitFlux",
+        "fromColumn": "Source",
+        "toTable": "DimSource",
+        "toColumn": "Source",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "67de7f67-6c3e-5e13-98b7-5407121fb027",
+        "fromTable": "FaitMouvement",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "db32dc25-6079-55a2-ab67-d910941fc5e8",
+        "fromTable": "FaitMouvement",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "e702c905-90f5-58d0-80aa-00cf601cae69",
+        "fromTable": "FaitMouvementRH",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "aa88802e-b919-56a8-ad39-9b62a1b0bb5e",
+        "fromTable": "FaitMouvementRH",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "7380eb57-9391-5ea4-8818-decd92a3a734",
+        "fromTable": "FaitMouvementRH",
+        "fromColumn": "Salarie",
+        "toTable": "DimSalarie",
+        "toColumn": "Salarie",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "65b6aaef-68c2-51c9-8966-fb2aa476b701",
+        "fromTable": "FaitPaie",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "ca5716af-f2b0-57c3-a32a-3e465b71b74a",
+        "fromTable": "FaitPaie",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "d8a33cd7-5bbc-51ee-a4eb-0227b2167618",
+        "fromTable": "FaitPaie",
+        "fromColumn": "Affectation",
+        "toTable": "DimAffectation",
+        "toColumn": "Affectation",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "81cdd090-0b60-5799-97bf-b4fab7f0f272",
+        "fromTable": "FaitPaie",
+        "fromColumn": "Salarie",
+        "toTable": "DimSalarie",
+        "toColumn": "Salarie",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "c03e2a18-4bf8-5332-8d72-913409e92c56",
+        "fromTable": "FaitPlanAction",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "0901b604-6d61-5e46-897c-c091d769b1c5",
+        "fromTable": "FaitPlanAction",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "6793a26b-b4f4-5cf6-8558-30d0d712f018",
+        "fromTable": "FaitPlanAction",
+        "fromColumn": "Domaine",
+        "toTable": "DimDomaine",
+        "toColumn": "Domaine",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "eb24e9fc-d8be-5c25-8142-f9ccde7a9b8d",
+        "fromTable": "FaitPlanETP",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "48c21df3-b98b-5b72-b556-62b9d10117ce",
+        "fromTable": "FaitPlanETP",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "ac136cc0-54f0-5a40-ad8a-f84e0c131952",
+        "fromTable": "FaitTemps",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "d0b9e8c6-a504-5002-83ac-2c5faebca767",
+        "fromTable": "FaitTemps",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "41d2c8f3-2f31-5b11-b7bf-1e65ff3553a3",
+        "fromTable": "FaitTemps",
+        "fromColumn": "Affectation",
+        "toTable": "DimAffectation",
+        "toColumn": "Affectation",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "31413420-50e8-5da1-8b24-909338edfd6a",
+        "fromTable": "FaitTemps",
+        "fromColumn": "Salarie",
+        "toTable": "DimSalarie",
+        "toColumn": "Salarie",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "0c68e72f-d35d-575f-9f39-d065a8f63f9b",
+        "fromTable": "FaitTicket",
+        "fromColumn": "Site",
+        "toTable": "DimSite",
+        "toColumn": "Site",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "653f6274-e04c-54c8-8ca5-76120f3107c6",
+        "fromTable": "FaitTicket",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "fdf04e44-85b8-536e-b6cf-c8b7f79c7d86",
+        "fromTable": "FaitTicket",
+        "fromColumn": "Priorite",
+        "toTable": "DimPriorite",
+        "toColumn": "Priorite",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataRoot",
+        "kind": "m",
+        "expression": "\"C:\\COS360\\02_Data\\valides\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "description": "Chemin local des CSV valides, à renseigner dans Power Query."
+      }
+    ],
+    "roles": [
+      {
+        "name": "Direction_SITE003",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "DimSite",
+            "filterExpression": "[Site]=\"SITE003\""
+          },
+          {
+            "name": "DimAffectation",
+            "filterExpression": "[Site]=\"SITE003\""
+          },
+          {
+            "name": "DimSalarie",
+            "filterExpression": "[Salarie] IN SELECTCOLUMNS(FILTER(DimAffectation,DimAffectation[Site]=\"SITE003\"),\"ID\",DimAffectation[Salarie])"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataRoot\", \"DimAffectation\", \"DimCompte\", \"DimDate\", \"DimDomaine\", \"DimKPI\", \"DimPriorite\", \"DimSalarie\", \"DimSite\", \"DimSource\", \"DimVersion\", \"FaitActionQualite\", \"FaitActivite\", \"FaitBudget\", \"FaitCampagne\", \"FaitCapacite\", \"FaitComptabilite\", \"FaitDisponibilite\", \"FaitEffectif\", \"FaitEvenement\", \"FaitFlux\", \"FaitMouvement\", \"FaitMouvementRH\", \"FaitPaie\", \"FaitPlanAction\", \"FaitPlanETP\", \"FaitTemps\", \"FaitTicket\", \"Mesures\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "94d565c3ea9b5d9eab4f",
+  "position": {
+    "x": 16,
+    "y": 485,
+    "z": 14000,
+    "width": 1248,
+    "height": 216,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSite"
+                    }
+                  },
+                  "Property": "Site"
+                }
+              },
+              "queryRef": "DimSite.Site",
+              "nativeQueryRef": "Site"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Tickets"
+                }
+              },
+              "queryRef": "Mesures.Tickets",
+              "nativeQueryRef": "Tickets"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "P1 P2"
+                }
+              },
+              "queryRef": "Mesures.P1 P2",
+              "nativeQueryRef": "P1 P2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "SLA"
+                }
+              },
+              "queryRef": "Mesures.SLA",
+              "nativeQueryRef": "SLA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Délai médian h"
+                }
+              },
+              "queryRef": "Mesures.Délai médian h",
+              "nativeQueryRef": "Délai médian h"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Backlog au 30 nov"
+                }
+              },
+              "queryRef": "Mesures.Backlog au 30 nov",
+              "nativeQueryRef": "Backlog au 30 nov"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail • DSI | Services numériques'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

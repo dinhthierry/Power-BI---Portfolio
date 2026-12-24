@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "fffd35136e875dda87cd",
+  "position": {
+    "x": 16,
+    "y": 485,
+    "z": 14000,
+    "width": 1248,
+    "height": 216,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSite"
+                    }
+                  },
+                  "Property": "Site"
+                }
+              },
+              "queryRef": "DimSite.Site",
+              "nativeQueryRef": "Site"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Admissions"
+                }
+              },
+              "queryRef": "Mesures.Admissions",
+              "nativeQueryRef": "Admissions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Sorties"
+                }
+              },
+              "queryRef": "Mesures.Sorties",
+              "nativeQueryRef": "Sorties"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Transferts"
+                }
+              },
+              "queryRef": "Mesures.Transferts",
+              "nativeQueryRef": "Transferts"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Durée séjour"
+                }
+              },
+              "queryRef": "Mesures.Durée séjour",
+              "nativeQueryRef": "Durée séjour"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Actes ambulatoires"
+                }
+              },
+              "queryRef": "Mesures.Actes ambulatoires",
+              "nativeQueryRef": "Actes ambulatoires"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Séances formation"
+                }
+              },
+              "queryRef": "Mesures.Séances formation",
+              "nativeQueryRef": "Séances formation"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Accompagnements"
+                }
+              },
+              "queryRef": "Mesures.Accompagnements",
+              "nativeQueryRef": "Accompagnements"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail • OPS | Parcours et services'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

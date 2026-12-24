@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "7f3daa7770fd55b2ba22",
+  "position": {
+    "x": 644,
+    "y": 255,
+    "z": 13000,
+    "width": 620,
+    "height": 220,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCompte"
+                    }
+                  },
+                  "Property": "Poste"
+                }
+              },
+              "queryRef": "DimCompte.Poste",
+              "nativeQueryRef": "Poste"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Écart charges"
+                }
+              },
+              "queryRef": "Mesures.Écart charges",
+              "nativeQueryRef": "Écart charges"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Écart charges'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

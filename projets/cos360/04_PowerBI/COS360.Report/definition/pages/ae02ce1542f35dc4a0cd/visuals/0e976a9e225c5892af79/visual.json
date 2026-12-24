@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "0e976a9e225c5892af79",
+  "position": {
+    "x": 16,
+    "y": 170,
+    "z": 3000,
+    "width": 1248,
+    "height": 528,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimKPI"
+                    }
+                  },
+                  "Property": "groupe"
+                }
+              },
+              "queryRef": "DimKPI.groupe",
+              "nativeQueryRef": "groupe"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimKPI"
+                    }
+                  },
+                  "Property": "KPI"
+                }
+              },
+              "queryRef": "DimKPI.KPI",
+              "nativeQueryRef": "KPI"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimKPI"
+                    }
+                  },
+                  "Property": "definition"
+                }
+              },
+              "queryRef": "DimKPI.definition",
+              "nativeQueryRef": "definition"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimKPI"
+                    }
+                  },
+                  "Property": "limites"
+                }
+              },
+              "queryRef": "DimKPI.limites",
+              "nativeQueryRef": "limites"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimKPI"
+                    }
+                  },
+                  "Property": "responsable"
+                }
+              },
+              "queryRef": "DimKPI.responsable",
+              "nativeQueryRef": "responsable"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Catalogue des indicateurs'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

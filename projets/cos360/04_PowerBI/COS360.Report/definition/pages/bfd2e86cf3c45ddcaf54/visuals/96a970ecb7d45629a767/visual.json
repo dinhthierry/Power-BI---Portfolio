@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "96a970ecb7d45629a767",
+  "position": {
+    "x": 1016,
+    "y": 145,
+    "z": 11000,
+    "width": 238,
+    "height": 100,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Écart ETP"
+                }
+              },
+              "queryRef": "Mesures.Écart ETP",
+              "nativeQueryRef": "Écart ETP"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Écart ETP'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

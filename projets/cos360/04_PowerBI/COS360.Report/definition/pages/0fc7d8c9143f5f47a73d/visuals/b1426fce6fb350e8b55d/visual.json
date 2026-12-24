@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b1426fce6fb350e8b55d",
+  "position": {
+    "x": 16,
+    "y": 485,
+    "z": 14000,
+    "width": 1248,
+    "height": 216,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSource"
+                    }
+                  },
+                  "Property": "Libelle"
+                }
+              },
+              "queryRef": "DimSource.Libelle",
+              "nativeQueryRef": "Libelle"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Flux attendus"
+                }
+              },
+              "queryRef": "Mesures.Flux attendus",
+              "nativeQueryRef": "Flux attendus"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Flux valides"
+                }
+              },
+              "queryRef": "Mesures.Flux valides",
+              "nativeQueryRef": "Flux valides"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Rejets flux"
+                }
+              },
+              "queryRef": "Mesures.Rejets flux",
+              "nativeQueryRef": "Rejets flux"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Fraîcheur max h"
+                }
+              },
+              "queryRef": "Mesures.Fraîcheur max h",
+              "nativeQueryRef": "Fraîcheur max h"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Taux rejets flux"
+                }
+              },
+              "queryRef": "Mesures.Taux rejets flux",
+              "nativeQueryRef": "Taux rejets flux"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail • DSI | Flux et fraîcheur'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

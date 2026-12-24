@@ -1,0 +1,28 @@
+Table,Granularite,Lignes,Fichier,Type,Provenance
+DimAffectation,affectation datée,3389,DimAffectation.csv,Dimension,CSV synthétique / L02
+DimCompte,compte,6,DimCompte.csv,Dimension,CSV synthétique / L02
+DimDate,jour,1461,DimDate.csv,Dimension,CSV synthétique / L02
+DimDomaine,direction,6,DimDomaine.csv,Dimension,CSV synthétique / L02
+DimKPI,mesure,67,DimKPI.csv,Dimension,CSV synthétique / L02
+DimPriorite,priorité,3,DimPriorite.csv,Dimension,CSV synthétique / L02
+DimSalarie,personne fictive,3200,DimSalarie.csv,Dimension,CSV synthétique / L02
+DimSite,structure,91,DimSite.csv,Dimension,CSV synthétique / L02
+DimSource,source,5,DimSource.csv,Dimension,CSV synthétique / L02
+DimVersion,version budgétaire,3,DimVersion.csv,Dimension,CSV synthétique / L02
+FaitActionQualite,action qualité,10924,FaitActionQualite.csv,Fait,CSV synthétique / L02
+FaitActivite,site × jour × unité,96915,FaitActivite.csv,Fait,CSV synthétique / L02
+FaitBudget,site × mois × compte × version,45864,FaitBudget.csv,Fait,CSV synthétique / L02
+FaitCampagne,site × mois,3185,FaitCampagne.csv,Fait,CSV synthétique / L02
+FaitCapacite,site × jour,96915,FaitCapacite.csv,Fait,CSV synthétique / L02
+FaitComptabilite,écriture site/mois/compte,19110,FaitComptabilite.csv,Fait,CSV synthétique / L02
+FaitDisponibilite,site × mois,3185,FaitDisponibilite.csv,Fait,CSV synthétique / L02
+FaitEffectif,affectation × mois,111608,FaitEffectif.csv,Fait,CSV synthétique / L02
+FaitEvenement,dossier,5467,FaitEvenement.csv,Fait,CSV synthétique / L02
+FaitFlux,site × mois × source,15925,FaitFlux.csv,Fait,CSV synthétique / L02
+FaitMouvement,mouvement de séjour,30179,FaitMouvement.csv,Fait,CSV synthétique / L02
+FaitMouvementRH,mouvement individuel principal,374,FaitMouvementRH.csv,Fait,CSV synthétique / L02
+FaitPaie,affectation × mois × rubrique,223216,FaitPaie.csv,Fait,CSV synthétique / L02
+FaitPlanAction,action de pilotage,6,FaitPlanAction.csv,Fait,CSV synthétique / L02
+FaitPlanETP,site × mois,3185,FaitPlanETP.csv,Fait,CSV synthétique / L02
+FaitTemps,affectation × jour ouvré,2426648,FaitTemps.csv,Fait,CSV synthétique / L02
+FaitTicket,ticket,38188,FaitTicket.csv,Fait,CSV synthétique / L02

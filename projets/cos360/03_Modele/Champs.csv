@@ -1,0 +1,158 @@
+Table,Champ,Type,Definition,Unite,Source,Cle,Obligatoire,Exemple,Sensibilite,Transformation,Proprietaire
+DimAffectation,Affectation,string,Identifiant technique de rattachement site/personne,,CSV synthétique,PK,Oui,AFF00001,Interne fictif RH,Import typé en-US,Référentiel
+DimAffectation,Salarie,string,Identifiant synthétique d’une personne,,CSV synthétique,FK,Oui,SAL0001,Interne fictif RH,Import typé en-US,Référentiel
+DimAffectation,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Interne fictif RH,Import typé en-US,Référentiel
+DimAffectation,FTE,double,Quotité de travail contractuelle,,CSV synthétique,,Oui,0.6000,Interne fictif RH,Import typé en-US,Référentiel
+DimAffectation,Debut,dateTime,Debut — attribut métier simulé,jour,CSV synthétique,,Oui,2024-01-01,Interne fictif RH,Import typé en-US,Référentiel
+DimAffectation,Fin,dateTime,Fin — attribut métier simulé,jour,CSV synthétique,,Oui,2027-12-31,Interne fictif RH,Import typé en-US,Référentiel
+DimAffectation,Categorie,string,Categorie — attribut métier simulé,,CSV synthétique,,Oui,Accompagnement,Interne fictif RH,Import typé en-US,Référentiel
+DimAffectation,Part,double,Fraction affectée à la structure,,CSV synthétique,,Oui,0.6000,Interne fictif RH,Import typé en-US,Référentiel
+DimAffectation,ETPContractuel,double,Quotité × part affectée,,CSV synthétique,,Oui,0.3600,Interne fictif RH,Import typé en-US,Référentiel
+DimCompte,Compte,string,Compte — attribut métier simulé,,CSV synthétique,PK,Oui,601,Fictif interne,Import typé en-US,Référentiel
+DimCompte,Poste,string,Poste — attribut métier simulé,,CSV synthétique,,Oui,Achats et services,Fictif interne,Import typé en-US,Référentiel
+DimCompte,Nature,string,Charge ou produit,,CSV synthétique,,Oui,Charge,Fictif interne,Import typé en-US,Référentiel
+DimDate,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,PK,Oui,2024-01-01,Fictif interne,Import typé en-US,Référentiel
+DimDate,Annee,int64,Annee — attribut métier simulé,,CSV synthétique,,Oui,2024,Fictif interne,Import typé en-US,Référentiel
+DimDate,Mois,int64,Mois — attribut métier simulé,,CSV synthétique,,Oui,1,Fictif interne,Import typé en-US,Référentiel
+DimDate,AnneeMois,string,AnneeMois — attribut métier simulé,,CSV synthétique,,Oui,2024-01,Fictif interne,Import typé en-US,Référentiel
+DimDate,Trimestre,string,Trimestre — attribut métier simulé,,CSV synthétique,,Oui,T1,Fictif interne,Import typé en-US,Référentiel
+DimDate,Ouvre,int64,Ouvre — attribut métier simulé,,CSV synthétique,,Oui,1,Fictif interne,Import typé en-US,Référentiel
+DimDomaine,Domaine,string,Domaine — attribut métier simulé,,CSV synthétique,PK,Oui,DG,Fictif interne,Import typé en-US,Référentiel
+DimDomaine,Libelle,string,Libellé de référence,,CSV synthétique,,Oui,Direction générale,Fictif interne,Import typé en-US,Référentiel
+DimKPI,KPI,string,KPI — attribut métier simulé,,CSV synthétique,PK,Oui,Date arrêtée,Fictif interne,Import typé en-US,Référentiel
+DimKPI,groupe,string,groupe — attribut métier simulé,,CSV synthétique,,Oui,DG,Fictif interne,Import typé en-US,Référentiel
+DimKPI,definition,string,definition — attribut métier simulé,,CSV synthétique,,Oui,"Date de fin de sélection, plafonnée à la dernière clôture.",Fictif interne,Import typé en-US,Référentiel
+DimKPI,limites,string,limites — attribut métier simulé,,CSV synthétique,,Oui,Périmètre sélectionné ; démonstration fictive.,Fictif interne,Import typé en-US,Référentiel
+DimKPI,responsable,string,responsable — attribut métier simulé,,CSV synthétique,,Oui,DG,Fictif interne,Import typé en-US,Référentiel
+DimPriorite,Priorite,string,Priorite — attribut métier simulé,,CSV synthétique,PK,Oui,P1,Fictif interne,Import typé en-US,Référentiel
+DimPriorite,Libelle,string,Libellé de référence,,CSV synthétique,,Oui,Critique,Fictif interne,Import typé en-US,Référentiel
+DimSalarie,Salarie,string,Identifiant synthétique d’une personne,,CSV synthétique,PK,Oui,SAL0001,Interne fictif RH,Import typé en-US,Référentiel
+DimSalarie,Debut,dateTime,Debut — attribut métier simulé,jour,CSV synthétique,,Oui,2024-01-01,Interne fictif RH,Import typé en-US,Référentiel
+DimSalarie,Fin,dateTime,Fin — attribut métier simulé,jour,CSV synthétique,,Oui,2027-12-31,Interne fictif RH,Import typé en-US,Référentiel
+DimSalarie,Categorie,string,Categorie — attribut métier simulé,,CSV synthétique,,Oui,Accompagnement,Interne fictif RH,Import typé en-US,Référentiel
+DimSalarie,FTE,double,Quotité de travail contractuelle,,CSV synthétique,,Oui,0.6000,Interne fictif RH,Import typé en-US,Référentiel
+DimSite,Site,string,Identifiant de structure fictive,,CSV synthétique,PK,Oui,SITE001,Fictif interne,Import typé en-US,Référentiel
+DimSite,Libelle,string,Libellé de référence,,CSV synthétique,,Oui,Structure fictive 001,Fictif interne,Import typé en-US,Référentiel
+DimSite,Region,string,Région synthétique d’intervention,,CSV synthétique,,Oui,Île-de-France,Fictif interne,Import typé en-US,Référentiel
+DimSite,Famille,string,Famille d’activité,,CSV synthétique,,Oui,EHPAD,Fictif interne,Import typé en-US,Référentiel
+DimSite,CentreCout,string,CentreCout — attribut métier simulé,,CSV synthétique,,Oui,CC001,Fictif interne,Import typé en-US,Référentiel
+DimSite,CapaciteAutorisee,int64,CapaciteAutorisee — attribut métier simulé,,CSV synthétique,,Oui,93,Fictif interne,Import typé en-US,Référentiel
+DimSource,Source,string,Code de la source,,CSV synthétique,PK,Oui,FIN,Fictif interne,Import typé en-US,Référentiel
+DimSource,Libelle,string,Libellé de référence,,CSV synthétique,,Oui,Finance,Fictif interne,Import typé en-US,Référentiel
+DimVersion,Version,string,Version du budget,,CSV synthétique,PK,Oui,BUD,Fictif interne,Import typé en-US,Référentiel
+DimVersion,Libelle,string,Libellé de référence,,CSV synthétique,,Oui,Budget initial,Fictif interne,Import typé en-US,Référentiel
+FaitActionQualite,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,QAC00000001,Fictif interne,Import typé en-US,ActionQualite
+FaitActionQualite,Evenement,string,Identifiant du dossier événement,,CSV synthétique,,Oui,EV000001,Fictif interne,Import typé en-US,ActionQualite
+FaitActionQualite,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,ActionQualite
+FaitActionQualite,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-02-22,Fictif interne,Import typé en-US,ActionQualite
+FaitActionQualite,Echeance,dateTime,Echeance — attribut métier simulé,jour,CSV synthétique,,Oui,2024-03-23,Fictif interne,Import typé en-US,ActionQualite
+FaitActionQualite,Cloture,dateTime,Date de clôture ; vide si non clôturé,jour,CSV synthétique,,Non,2024-03-03,Fictif interne,Import typé en-US,ActionQualite
+FaitActionQualite,Criticite,string,Criticite — attribut métier simulé,,CSV synthétique,,Oui,Standard,Fictif interne,Import typé en-US,ActionQualite
+FaitActionQualite,Responsable,string,"Fonction responsable, jamais identité réelle",,CSV synthétique,,Oui,Référent qualité,Fictif interne,Import typé en-US,ActionQualite
+FaitActivite,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,ACT00000001,Fictif interne,Import typé en-US,Activite
+FaitActivite,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,Activite
+FaitActivite,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-01,Fictif interne,Import typé en-US,Activite
+FaitActivite,Unite,string,Unité de mesure métier,,CSV synthétique,,Oui,Journée,Fictif interne,Import typé en-US,Activite
+FaitActivite,Journees,int64,Journées d’hébergement réalisées,,CSV synthétique,,Oui,83,Fictif interne,Import typé en-US,Activite
+FaitActivite,Actes,int64,Volume de la prestation indiquée par Unite,,CSV synthétique,,Oui,0,Fictif interne,Import typé en-US,Activite
+FaitBudget,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,BUD00000001,Fictif interne,Import typé en-US,Budget
+FaitBudget,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,Budget
+FaitBudget,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-31,Fictif interne,Import typé en-US,Budget
+FaitBudget,Compte,string,Compte — attribut métier simulé,,CSV synthétique,FK,Oui,641,Fictif interne,Import typé en-US,Budget
+FaitBudget,Version,string,Version du budget,,CSV synthétique,FK,Oui,BUD,Fictif interne,Import typé en-US,Budget
+FaitBudget,Budget,double,"Enveloppe budgétaire phasée, euros",€,CSV synthétique,,Oui,112580.4400,Fictif interne,Import typé en-US,Budget
+FaitCampagne,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,CAM00000001,Fictif interne,Import typé en-US,Campagne
+FaitCampagne,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,Campagne
+FaitCampagne,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-31,Fictif interne,Import typé en-US,Campagne
+FaitCampagne,ChampsRequis,int64,Champs applicables requis,,CSV synthétique,,Oui,60,Fictif interne,Import typé en-US,Campagne
+FaitCampagne,ChampsValides,int64,Champs requis valides,,CSV synthétique,,Oui,55,Fictif interne,Import typé en-US,Campagne
+FaitCapacite,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,CAP00000001,Fictif interne,Import typé en-US,Capacite
+FaitCapacite,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,Capacite
+FaitCapacite,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-01,Fictif interne,Import typé en-US,Capacite
+FaitCapacite,PlacesAutorisees,int64,Capacité autorisée quotidienne,,CSV synthétique,,Oui,93,Fictif interne,Import typé en-US,Capacite
+FaitCapacite,PlacesOuvertes,int64,Capacité réellement ouverte quotidienne,,CSV synthétique,,Oui,93,Fictif interne,Import typé en-US,Capacite
+FaitComptabilite,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,GL00000001,Fictif interne,Import typé en-US,Comptabilite
+FaitComptabilite,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,Comptabilite
+FaitComptabilite,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-31,Fictif interne,Import typé en-US,Comptabilite
+FaitComptabilite,Compte,string,Compte — attribut métier simulé,,CSV synthétique,FK,Oui,641,Fictif interne,Import typé en-US,Comptabilite
+FaitComptabilite,CentreCout,string,CentreCout — attribut métier simulé,,CSV synthétique,,Oui,CC001,Fictif interne,Import typé en-US,Comptabilite
+FaitComptabilite,Debit,double,"Montant débit, euros",€,CSV synthétique,,Oui,113611.2300,Fictif interne,Import typé en-US,Comptabilite
+FaitComptabilite,Credit,double,"Montant crédit, euros",€,CSV synthétique,,Oui,0.0000,Fictif interne,Import typé en-US,Comptabilite
+FaitDisponibilite,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,UP00000001,Fictif interne,Import typé en-US,Disponibilite
+FaitDisponibilite,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,Disponibilite
+FaitDisponibilite,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-31,Fictif interne,Import typé en-US,Disponibilite
+FaitDisponibilite,HeuresObservees,int64,HeuresObservees — attribut métier simulé,h,CSV synthétique,,Oui,744,Fictif interne,Import typé en-US,Disponibilite
+FaitDisponibilite,HeuresIndisponibles,double,HeuresIndisponibles — attribut métier simulé,h,CSV synthétique,,Oui,4.4000,Fictif interne,Import typé en-US,Disponibilite
+FaitEffectif,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,SNP00000001,Interne fictif RH,Import typé en-US,Effectif
+FaitEffectif,Affectation,string,Identifiant technique de rattachement site/personne,,CSV synthétique,FK,Oui,AFF00001,Interne fictif RH,Import typé en-US,Effectif
+FaitEffectif,Salarie,string,Identifiant synthétique d’une personne,,CSV synthétique,FK,Oui,SAL0001,Interne fictif RH,Import typé en-US,Effectif
+FaitEffectif,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Interne fictif RH,Import typé en-US,Effectif
+FaitEffectif,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-31,Interne fictif RH,Import typé en-US,Effectif
+FaitEffectif,ActifFin,int64,1 si contrat actif en fin de mois,,CSV synthétique,,Oui,1,Interne fictif RH,Import typé en-US,Effectif
+FaitEffectif,ETPFin,double,ETP actif à la fin de la période,,CSV synthétique,,Oui,0.3600,Interne fictif RH,Import typé en-US,Effectif
+FaitEffectif,ETPTravaille,double,Heures travaillées / référence temps plein du mois,,CSV synthétique,,Oui,0.3158,Interne fictif RH,Import typé en-US,Effectif
+FaitEvenement,Evenement,string,Identifiant du dossier événement,,CSV synthétique,,Oui,EV000001,Fictif interne,Import typé en-US,Evenement
+FaitEvenement,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,Evenement
+FaitEvenement,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-02-22,Fictif interne,Import typé en-US,Evenement
+FaitEvenement,Type,string,Catégorie métier,,CSV synthétique,,Oui,Événement,Fictif interne,Import typé en-US,Evenement
+FaitEvenement,Gravite,string,Gravité du dossier,,CSV synthétique,,Oui,Faible,Fictif interne,Import typé en-US,Evenement
+FaitFlux,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,LOT00000001,Fictif interne,Import typé en-US,Flux
+FaitFlux,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,Flux
+FaitFlux,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-31,Fictif interne,Import typé en-US,Flux
+FaitFlux,Source,string,Code de la source,,CSV synthétique,FK,Oui,FIN,Fictif interne,Import typé en-US,Flux
+FaitFlux,Statut,string,Statut — attribut métier simulé,,CSV synthétique,,Oui,SUCCES,Fictif interne,Import typé en-US,Flux
+FaitFlux,LignesRecues,int64,LignesRecues — attribut métier simulé,,CSV synthétique,,Oui,1596,Fictif interne,Import typé en-US,Flux
+FaitFlux,Rejets,int64,Rejets — attribut métier simulé,,CSV synthétique,,Oui,0,Fictif interne,Import typé en-US,Flux
+FaitFlux,Valide,int64,1 si lot valide,,CSV synthétique,,Oui,1,Fictif interne,Import typé en-US,Flux
+FaitFlux,FraicheurH,int64,Âge de la source en heures,h,CSV synthétique,,Oui,15,Fictif interne,Import typé en-US,Flux
+FaitMouvement,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,MOU00000001,Fictif interne,Import typé en-US,Mouvement
+FaitMouvement,Episode,string,Identifiant synthétique du séjour,,CSV synthétique,,Oui,EP0000001,Fictif interne,Import typé en-US,Mouvement
+FaitMouvement,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,Mouvement
+FaitMouvement,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-04,Fictif interne,Import typé en-US,Mouvement
+FaitMouvement,TypeMouvement,string,TypeMouvement — attribut métier simulé,,CSV synthétique,,Oui,Admission,Fictif interne,Import typé en-US,Mouvement
+FaitMouvement,DureeJours,int64,Durée de séjour à la sortie,,CSV synthétique,,Oui,0,Fictif interne,Import typé en-US,Mouvement
+FaitMouvementRH,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,MVT00000001,Fictif interne,Import typé en-US,MouvementRH
+FaitMouvementRH,Salarie,string,Identifiant synthétique d’une personne,,CSV synthétique,FK,Oui,SAL0002,Fictif interne,Import typé en-US,MouvementRH
+FaitMouvementRH,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE002,Fictif interne,Import typé en-US,MouvementRH
+FaitMouvementRH,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-06-30,Fictif interne,Import typé en-US,MouvementRH
+FaitMouvementRH,Type,string,Catégorie métier,,CSV synthétique,,Oui,Sortie,Fictif interne,Import typé en-US,MouvementRH
+FaitPaie,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,PAY00000001,Interne fictif RH,Import typé en-US,Paie
+FaitPaie,Affectation,string,Identifiant technique de rattachement site/personne,,CSV synthétique,FK,Oui,AFF00001,Interne fictif RH,Import typé en-US,Paie
+FaitPaie,Salarie,string,Identifiant synthétique d’une personne,,CSV synthétique,FK,Oui,SAL0001,Interne fictif RH,Import typé en-US,Paie
+FaitPaie,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Interne fictif RH,Import typé en-US,Paie
+FaitPaie,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-31,Interne fictif RH,Import typé en-US,Paie
+FaitPaie,Rubrique,string,Rubrique — attribut métier simulé,,CSV synthétique,,Oui,BRUT,Interne fictif RH,Import typé en-US,Paie
+FaitPaie,Montant,double,"Montant de rubrique, euros",€,CSV synthétique,,Oui,1032.8700,Interne fictif RH,Import typé en-US,Paie
+FaitPlanAction,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,PA00000001,Fictif interne,Import typé en-US,PlanAction
+FaitPlanAction,Domaine,string,Domaine — attribut métier simulé,,CSV synthétique,FK,Oui,DG,Fictif interne,Import typé en-US,PlanAction
+FaitPlanAction,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE003,Fictif interne,Import typé en-US,PlanAction
+FaitPlanAction,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2026-11-30,Fictif interne,Import typé en-US,PlanAction
+FaitPlanAction,Action,string,Action — attribut métier simulé,,CSV synthétique,,Oui,Arbitrer le renfort de capacité,Fictif interne,Import typé en-US,PlanAction
+FaitPlanAction,Responsable,string,"Fonction responsable, jamais identité réelle",,CSV synthétique,,Oui,Direction générale,Fictif interne,Import typé en-US,PlanAction
+FaitPlanAction,Echeance,dateTime,Echeance — attribut métier simulé,jour,CSV synthétique,,Oui,2027-01-15,Fictif interne,Import typé en-US,PlanAction
+FaitPlanAction,Statut,string,Statut — attribut métier simulé,,CSV synthétique,,Oui,Ouvert,Fictif interne,Import typé en-US,PlanAction
+FaitPlanAction,Indicateur,string,Indicateur — attribut métier simulé,,CSV synthétique,,Oui,Réexaminer occupation et coûts,Fictif interne,Import typé en-US,PlanAction
+FaitPlanETP,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,ETP00000001,Fictif interne,Import typé en-US,PlanETP
+FaitPlanETP,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,PlanETP
+FaitPlanETP,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-31,Fictif interne,Import typé en-US,PlanETP
+FaitPlanETP,ETPBudget,double,ETP prévus,,CSV synthétique,,Oui,32.3600,Fictif interne,Import typé en-US,PlanETP
+FaitTemps,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,AFF00001_2024-01-01,Interne fictif RH,Import typé en-US,Temps
+FaitTemps,Affectation,string,Identifiant technique de rattachement site/personne,,CSV synthétique,FK,Oui,AFF00001,Interne fictif RH,Import typé en-US,Temps
+FaitTemps,Salarie,string,Identifiant synthétique d’une personne,,CSV synthétique,FK,Oui,SAL0001,Interne fictif RH,Import typé en-US,Temps
+FaitTemps,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Interne fictif RH,Import typé en-US,Temps
+FaitTemps,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-01,Interne fictif RH,Import typé en-US,Temps
+FaitTemps,HeuresTheoriques,double,Heures prévues,h,CSV synthétique,,Oui,2.5200,Interne fictif RH,Import typé en-US,Temps
+FaitTemps,HeuresAbsence,double,Heures absentes incluses,h,CSV synthétique,,Oui,0.0000,Interne fictif RH,Import typé en-US,Temps
+FaitTemps,HeuresSup,double,Heures supplémentaires,h,CSV synthétique,,Oui,0.0000,Interne fictif RH,Import typé en-US,Temps
+FaitTemps,HeuresTravaillees,double,Heures travaillées,h,CSV synthétique,,Oui,2.5200,Interne fictif RH,Import typé en-US,Temps
+FaitTemps,Motif,string,Motif — attribut métier simulé,,CSV synthétique,,Oui,Aucune,Interne fictif RH,Import typé en-US,Temps
+FaitTicket,Id,string,Identifiant technique unique de la ligne,,CSV synthétique,PK,Oui,TKT00000001,Fictif interne,Import typé en-US,Ticket
+FaitTicket,Site,string,Identifiant de structure fictive,,CSV synthétique,FK,Oui,SITE001,Fictif interne,Import typé en-US,Ticket
+FaitTicket,Date,dateTime,"Date métier (ISO), fin de mois pour les faits mensuels",jour,CSV synthétique,FK,Oui,2024-01-01,Fictif interne,Import typé en-US,Ticket
+FaitTicket,Priorite,string,Priorite — attribut métier simulé,,CSV synthétique,FK,Oui,P2,Fictif interne,Import typé en-US,Ticket
+FaitTicket,Service,string,Service — attribut métier simulé,,CSV synthétique,,Oui,DUI,Fictif interne,Import typé en-US,Ticket
+FaitTicket,SLAHeures,int64,Objectif de rétablissement en heures,h,CSV synthétique,,Oui,8,Fictif interne,Import typé en-US,Ticket
+FaitTicket,RetablissementH,double,"Durée de rétablissement du ticket en heures, null si ouvert",h,CSV synthétique,,Non,1.8800,Fictif interne,Import typé en-US,Ticket
+FaitTicket,Retabli,int64,Retabli — attribut métier simulé,,CSV synthétique,,Oui,1,Fictif interne,Import typé en-US,Ticket
+FaitTicket,DansSLA,int64,1 si ticket rétabli dans le SLA,,CSV synthétique,,Oui,1,Fictif interne,Import typé en-US,Ticket
+FaitTicket,EligibleSLA,int64,Dénominateur SLA (rétabli ou déjà échu à arrêté fixe),,CSV synthétique,,Oui,1,Fictif interne,Import typé en-US,Ticket

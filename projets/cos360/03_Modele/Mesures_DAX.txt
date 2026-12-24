@@ -1,0 +1,200 @@
+// DG | Date de fin de sélection, plafonnée à la dernière clôture.
+Date arrêtée = MIN(MAX(DimDate[Date]), DATE(2026,11,30))
+
+// Finance | Débit net des crédits, comptes de charges.
+Charges = CALCULATE(SUM(FaitComptabilite[Debit])-SUM(FaitComptabilite[Credit]), DimCompte[Nature]="Charge")
+
+// Finance | Crédit net des débits, comptes de produits.
+Produits = CALCULATE(SUM(FaitComptabilite[Credit])-SUM(FaitComptabilite[Debit]), DimCompte[Nature]="Produit")
+
+// Finance | Produits moins charges.
+Résultat = [Produits]-[Charges]
+
+// Finance | Budget initial des charges sur la période sélectionnée.
+Budget charges = CALCULATE(SUM(FaitBudget[Budget]),DimCompte[Nature]="Charge",DimVersion[Version]="BUD",KEEPFILTERS(DimDate[Date]<=DATE(2026,11,30)))
+
+// Finance | Budget révisé des charges.
+Budget révisé charges = CALCULATE(SUM(FaitBudget[Budget]),DimCompte[Nature]="Charge",DimVersion[Version]="REV",KEEPFILTERS(DimDate[Date]<=DATE(2026,11,30)))
+
+// Finance | Hypothèse 2027, sans réalisation.
+Budget scénario 2027 = CALCULATE(SUM(FaitBudget[Budget]),DimCompte[Nature]="Charge",DimVersion[Version]="2027")
+
+// Finance | Réalisé moins budget initial ; positif = dépassement.
+Écart charges = VAR B=[Budget charges] VAR A=[Charges] RETURN IF(ISBLANK(B)||ISBLANK(A),BLANK(),A-B)
+
+// Finance | Écart charges / valeur absolue du budget.
+Écart charges % = DIVIDE([Écart charges],ABS([Budget charges]))
+
+// Finance | Charges / budget initial.
+Exécution budget = DIVIDE([Charges],[Budget charges])
+
+// Finance | Coût intérim comptable
+Intérim = CALCULATE([Charges],DimCompte[Compte]="621")
+
+// Finance | Charges de personnel comparables à la paie
+Personnel GL = CALCULATE([Charges],DimCompte[Compte]="641")
+
+// Finance | Provisions hors paie
+Provisions = CALCULATE([Charges],DimCompte[Compte]="681")
+
+// Finance | Compte 641 moins paie : brut et cotisations.
+Écart paie GL = [Personnel GL]-[Coût employeur]
+
+// Finance | Charges des seuls sites hébergeurs / journées réalisées.
+Coût par journée = DIVIDE(CALCULATE([Charges], DimSite[CapaciteAutorisee]>0),[Journées])
+
+// Finance | Charges cumulées de janvier au dernier jour filtré.
+Charges YTD = CALCULATE([Charges],DATESYTD(DimDate[Date]))
+
+// Finance | Charges de la période équivalente un an avant.
+Charges N-1 = CALCULATE([Charges],SAMEPERIODLASTYEAR(DimDate[Date]))
+
+// Finance | Variation des charges sur période équivalente.
+Variation charges N-1 = DIVIDE([Charges]-[Charges N-1],[Charges N-1])
+
+// Finance | Projection mécanique de charges annuelle à partir du cumul réalisé.
+Projection annuelle = VAR a=MAX(DimDate[Annee]) VAR cutoff=MIN(MAX(DimDate[Date]),DATE(2026,11,30)) VAR m=MONTH(cutoff) VAR y=CALCULATE([Charges],FILTER(ALL(DimDate),DimDate[Date]>=DATE(a,1,1)&&DimDate[Date]<=cutoff)) RETURN IF(a<=2026&&YEAR(cutoff)=a,DIVIDE(y,m)*12)
+
+// RH | Brut + cotisations employeur.
+Coût employeur = SUM(FaitPaie[Montant])
+
+// RH | Temps théorique proratisé aux affectations
+Heures théoriques = SUM(FaitTemps[HeuresTheoriques])
+
+// RH | Heures absentes incluses
+Heures absence = SUM(FaitTemps[HeuresAbsence])
+
+// RH | Heures au-delà du temps théorique
+Heures supplémentaires = SUM(FaitTemps[HeuresSup])
+
+// RH | Temps théorique moins absence plus heures sup
+Heures travaillées = SUM(FaitTemps[HeuresTravaillees])
+
+// RH | Heures absentes sur heures théoriques.
+Absentéisme = DIVIDE([Heures absence],[Heures théoriques])
+
+// RH | Salariés distincts actifs fin du dernier mois disponible.
+Effectif à date = VAR d=MAX(FaitEffectif[Date]) RETURN CALCULATE(DISTINCTCOUNT(FaitEffectif[Salarie]),FaitEffectif[Date]=d,FaitEffectif[ActifFin]=1)
+
+// RH | Somme des ETP contractuels actifs à la fin du dernier mois.
+ETP contractuels = VAR d=MAX(FaitEffectif[Date]) RETURN CALCULATE(SUM(FaitEffectif[ETPFin]),FaitEffectif[Date]=d)
+
+// RH | Moyenne des ETP travaillés mensuels (heures travaillées / référence temps plein).
+ETP travaillés = AVERAGEX(VALUES(DimDate[AnneeMois]),CALCULATE(SUM(FaitEffectif[ETPTravaille])))
+
+// RH | ETP budgétés moyens mensuels.
+ETP budgétés = AVERAGEX(VALUES(DimDate[AnneeMois]), CALCULATE(SUM(FaitPlanETP[ETPBudget])))
+
+// RH | ETP travaillés moins ETP budgétés.
+Écart ETP = [ETP travaillés]-[ETP budgétés]
+
+// RH | Entrées pendant la période.
+Entrées RH = CALCULATE(DISTINCTCOUNT(FaitMouvementRH[Id]),FaitMouvementRH[Type]="Entrée")
+
+// RH | Sorties pendant la période.
+Sorties RH = CALCULATE(DISTINCTCOUNT(FaitMouvementRH[Id]),FaitMouvementRH[Type]="Sortie")
+
+// RH | Demi-somme entrées/sorties rapportée à effectif moyen fin de mois.
+Rotation RH = DIVIDE(([Entrées RH]+[Sorties RH])/2,AVERAGEX(VALUES(DimDate[AnneeMois]),CALCULATE([Effectif à date])))
+
+// Activité | Somme des places ouvertes chaque jour.
+Places-jours = SUM(FaitCapacite[PlacesOuvertes])
+
+// Activité | Somme des capacités autorisées quotidiennes.
+Places-jours autorisées = SUM(FaitCapacite[PlacesAutorisees])
+
+// Activité | Journées d’hébergement réalisées.
+Journées = SUM(FaitActivite[Journees])
+
+// Activité | Journées réalisées / places-jours ouvertes.
+Occupation = DIVIDE([Journées],[Places-jours])
+
+// Activité | Journées rapportées aux places-jours autorisées.
+Occupation autorisée = DIVIDE([Journées],[Places-jours autorisées])
+
+// Activité | Places ouvertes au dernier jour sélectionné.
+Places ouvertes à date = VAR d=MAX(FaitCapacite[Date]) RETURN CALCULATE(SUM(FaitCapacite[PlacesOuvertes]),FaitCapacite[Date]=d)
+
+// Activité | Nombre de actes uniquement, sans somme hétérogène.
+Actes ambulatoires = CALCULATE(SUM(FaitActivite[Actes]),FaitActivite[Unite]="Acte")
+
+// Activité | Nombre de séances uniquement, sans somme hétérogène.
+Séances formation = CALCULATE(SUM(FaitActivite[Actes]),FaitActivite[Unite]="Séance")
+
+// Activité | Nombre de accompagnements uniquement, sans somme hétérogène.
+Accompagnements = CALCULATE(SUM(FaitActivite[Actes]),FaitActivite[Unite]="Accompagnement")
+
+// Activité | Épisodes distincts de type Admission, transferts exclus des admissions.
+Admissions = CALCULATE(DISTINCTCOUNT(FaitMouvement[Episode]),FaitMouvement[TypeMouvement]="Admission")
+
+// Activité | Épisodes distincts de type Sortie, transferts exclus des admissions.
+Sorties = CALCULATE(DISTINCTCOUNT(FaitMouvement[Episode]),FaitMouvement[TypeMouvement]="Sortie")
+
+// Activité | Épisodes distincts de type Transfert, transferts exclus des admissions.
+Transferts = CALCULATE(DISTINCTCOUNT(FaitMouvement[Episode]),FaitMouvement[TypeMouvement]="Transfert")
+
+// Activité | Durée moyenne des épisodes sortis, jours.
+Durée séjour = CALCULATE(AVERAGE(FaitMouvement[DureeJours]),FaitMouvement[TypeMouvement]="Sortie")
+
+// Qualité | Dossiers distincts, tous types.
+Événements = DISTINCTCOUNT(FaitEvenement[Evenement])
+
+// Qualité | Signalements distincts de type événement grave.
+Événements graves = CALCULATE([Événements],FaitEvenement[Gravite]="Grave",FaitEvenement[Type]="Événement")
+
+// Qualité | Dossiers de réclamation distincts.
+Réclamations = CALCULATE([Événements],FaitEvenement[Type]="Réclamation")
+
+// Qualité | Actions distinctes de la cohorte ouverte dans la période.
+Actions = DISTINCTCOUNT(FaitActionQualite[Id])
+
+// Qualité | Actions critiques échues et ouvertes à date ; cumul historique.
+Critiques en retard = VAR d=[Date arrêtée] RETURN CALCULATE(COUNTROWS(FaitActionQualite),REMOVEFILTERS(DimDate),FaitActionQualite[Date]<=d,FaitActionQualite[Echeance]<d,FaitActionQualite[Criticite]="Critique",ISBLANK(FaitActionQualite[Cloture])||FaitActionQualite[Cloture]>d)
+
+// Qualité | Actions dues clôturées au plus tard à échéance / actions dues, cohorte ouverte période.
+Clôture à temps = VAR d=[Date arrêtée] VAR due=CALCULATE(COUNTROWS(FaitActionQualite),FaitActionQualite[Echeance]<=d) VAR ok=CALCULATE(COUNTROWS(FaitActionQualite),FILTER(FaitActionQualite,FaitActionQualite[Echeance]<=d && NOT ISBLANK(FaitActionQualite[Cloture]) && FaitActionQualite[Cloture]<=FaitActionQualite[Echeance])) RETURN DIVIDE(ok,due)
+
+// Qualité | Champs requis valides / champs requis applicables.
+Complétude campagne = DIVIDE(SUM(FaitCampagne[ChampsValides]),SUM(FaitCampagne[ChampsRequis]))
+
+// DSI | Tickets ouverts dans la période.
+Tickets = DISTINCTCOUNT(FaitTicket[Id])
+
+// DSI | Tickets P1 et P2.
+P1 P2 = CALCULATE([Tickets],DimPriorite[Priorite] IN {"P1","P2"})
+
+// DSI | Tickets éligibles rétablis dans les délais / tickets éligibles.
+SLA = DIVIDE(SUM(FaitTicket[DansSLA]),SUM(FaitTicket[EligibleSLA]))
+
+// DSI | Médiane rétablissement en heures parmi les tickets rétablis.
+Délai médian h = MEDIAN(FaitTicket[RetablissementH])
+
+// DSI | Tickets de la cohorte encore ouverts à la date d’arrêté fixe (30/11/2026).
+Backlog au 30 nov = CALCULATE([Tickets],FaitTicket[Retabli]=0)
+
+// DSI | 1 – heures indisponibles / heures suivies.
+Disponibilité = VAR total=SUM(FaitDisponibilite[HeuresObservees]) RETURN IF(total>0,1-DIVIDE(SUM(FaitDisponibilite[HeuresIndisponibles]),total))
+
+// DSI | Nombre de couples site/mois/source planifiés dans le journal.
+Flux attendus = COUNTROWS(FaitFlux)
+
+// DSI | Lots valides.
+Flux valides = SUM(FaitFlux[Valide])
+
+// DSI | Lots valides / lots attendus.
+Réussite des flux = DIVIDE([Flux valides],[Flux attendus])
+
+// DSI | Lignes rejetées enregistrées par les flux.
+Rejets flux = SUM(FaitFlux[Rejets])
+
+// DSI | Âge maximal parmi les lots de la période en heures.
+Fraîcheur max h = MAX(FaitFlux[FraicheurH])
+
+// DSI | Couples site/source valides à la dernière clôture / couples attendus.
+Couverture site flux = VAR d=MAX(FaitFlux[Date]) VAR sitesAtt=COUNTROWS(DimSite) VAR nsrc=COUNTROWS(DimSource) VAR ok=CALCULATE(SUM(FaitFlux[Valide]),FaitFlux[Date]=d) RETURN DIVIDE(ok,sitesAtt*nsrc)
+
+// DSI | Lignes rejetées / reçues.
+Taux rejets flux = DIVIDE([Rejets flux],SUM(FaitFlux[LignesRecues]))
+
+// DG | Actions de pilotage ouvertes dans le plan fictif.
+Actions ouvertes = CALCULATE(COUNTROWS(FaitPlanAction),FaitPlanAction[Statut]="Ouvert")

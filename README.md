@@ -1,55 +1,20 @@
-# Portfolio Power BI | Thierry Dinh
+# Thierry DINH · Data & Performance
 
-Portfolio professionnel dédié à la Business Intelligence, à la modélisation de données et à la visualisation avec Microsoft Power BI.
+Portfolio Power BI, SQL, Python et analyse de la performance. Études de cas de formation Simplon et démonstrations clairement identifiées ; aucun résultat fictif n'est présenté comme une réalisation d'un employeur.
 
-**Statut : portfolio en construction.** Les trois rubriques ci-dessous présentent des axes de travail et des plans de documentation. Aucun tableau de bord n'est revendiqué comme terminé tant que son livrable n'est pas publié et vérifiable.
+| Projet | Nature | Livrable |
+| --- | --- | --- |
+| [COS 360 — Fondation COS](projets/cos360/) | Démonstration indépendante, données synthétiques | [Rapport interactif](https://dinhthierry.github.io/Power-BI---Portfolio/demos/cos360.html), DAX, Power Query, SQL, qualité |
+| [UrbanStay](projets/urbanstay/) | Exercice de formation ; prototype web fictif distinct | [Prototype web](https://dinhthierry.github.io/Power-BI---Portfolio/demos/urbanstay.html), fiche |
+| [RespiraDom](projets/respiradom/) | Exercice fictif de formation et analyse complémentaire | Fiche et conclusions limitées |
+| [IRVE](projets/irve/) | Exercice de formation | Méthode de priorisation territoriale |
+| [AssurRisk](projets/assurrisk/) | Exercice de formation | Méthode d’intégration de données |
 
-## Découvrir le portfolio
+**Site vitrine :** [Portfolio Data & Performance](https://dinhthierry.github.io/Power-BI---Portfolio/) (accessible après activation de GitHub Pages).
+**Contact :** [LinkedIn](https://www.linkedin.com/in/thierry-dinh-b45664182/).
 
-- [Site vitrine](https://dinhthierry.github.io/Power-BI---Portfolio/) (accessible après activation de GitHub Pages)
-- [UrbanStay](projets/urbanstay/README.md) : pilotage d'une activité d'hébergement
-- [Incidents IT](projets/incidents-it/README.md) : qualité de service et suivi des tickets
-- [Ressources humaines](projets/ressources-humaines/README.md) : effectifs et indicateurs RH
+## Confidentialité et validation
+Les fichiers PBIX contenant des sources non vérifiées et les données de détail de formation ne sont pas publiés. Les prototypes HTML sont distincts des rapports Power BI natifs. COS 360 est une simulation indépendante, pas un rapport officiel de la Fondation. L'exécution du projet natif Power BI Desktop reste à valider.
 
-## Compétences à illustrer
-
-- Préparation et transformation des données avec Power Query
-- Modélisation relationnelle et schéma en étoile
-- Mesures DAX, indicateurs métier et filtres temporels
-- Conception de rapports lisibles et orientés décision
-- Contrôle de qualité des données et documentation des hypothèses
-
-Cette liste décrit les **compétences abordées par le portfolio**, pas une certification ni la preuve d'une réalisation achevée.
-
-## Organisation
-
-```text
-.
-├── README.md
-├── docs/
-│   ├── index.html
-│   ├── styles.css
-│   └── script.js
-└── projets/
-    ├── urbanstay/README.md
-    ├── incidents-it/README.md
-    └── ressources-humaines/README.md
-```
-
-## Publication GitHub Pages
-
-1. Fusionner la pull request après relecture.
-2. Ouvrir **Settings > Pages** dans le dépôt.
-3. Dans **Build and deployment**, choisir **Deploy from a branch**.
-4. Choisir la branche **main**, puis le dossier **/docs**, et enregistrer.
-5. Vérifier l'URL : https://dinhthierry.github.io/Power-BI---Portfolio/
-
-Le site est statique (HTML, CSS, JavaScript), sans dépendance, sans compte Power BI et sans données personnelles. L'activation de Pages n'est **pas** automatique.
-
-## Ajouter une réalisation vérifiable
-
-Pour chaque projet, publier progressivement : le contexte, la source ou la nature anonymisée des données, le dictionnaire des indicateurs, les transformations Power Query, les mesures DAX, des captures du rapport réel et, si autorisé, le fichier `.pbix`. Distinguer explicitement données réelles, anonymisées et synthétiques. Ne jamais publier de données confidentielles ni de secrets.
-
-## Contact
-
-[Profil GitHub](https://github.com/dinhthierry) · Coordonnées professionnelles à compléter avant diffusion aux recruteurs.
+## Publication
+Settings > Pages > Deploy from a branch > main > /docs. Le site est statique, sans connexion ni abonnement pour le lecteur ; les démonstrations ne nécessitent pas Power BI Service.

@@ -1,29 +1,12 @@
-# UrbanStay | Analyse d'une activité d'hébergement
+# UrbanStay — pilotage hôtelier
+Étude de cas de formation Simplon. Le fichier Power BI d'origine contient notamment les pages Direction, Comparaison et Constatations ; le PBIX et ses données sources restent privés.
 
-**Statut : projet à documenter. Aucun rapport Power BI terminé n'est publié ici.**
+**[Prototype web interactif](https://dinhthierry.github.io/Power-BI---Portfolio/demos/urbanstay.html)** : démonstration distincte sur données fictives, ne provenant pas du fichier PBIX.
 
-## Problématique métier envisagée
-Aider un responsable d'exploitation à comprendre les réservations, le chiffre d'affaires et la performance des hébergements.
+## Questions métier
+- Comment évoluent les revenus et l'occupation selon la ville et la période ?
+- Quels établissements investiguer lorsque les annulations progressent ?
+- Comment comparer des périodes et périmètres cohérents ?
 
-## Questions métier à traiter
-- Comment évoluent réservations, annulations et revenus dans le temps ?
-- Quels logements ou segments contribuent le plus à l'activité ?
-- Existe-t-il des écarts de performance par période ou canal ?
-
-## Indicateurs candidats (définitions à valider)
-Nombre de réservations, chiffre d'affaires, panier moyen, taux d'annulation, taux d'occupation **si les données de capacité sont disponibles**.
-
-## Démarche attendue
-1. Inventorier les tables et leurs clés.
-2. Nettoyer les données et vérifier les doublons.
-3. Concevoir un modèle en étoile lorsque pertinent.
-4. Documenter les mesures DAX et les règles métier.
-5. Concevoir un rapport, tester les filtres et publier des captures vérifiables.
-
-## Livrables
-- [ ] Dictionnaire de données et provenance
-- [ ] Modèle de données et mesures DAX
-- [ ] Rapport Power BI et captures authentiques
-- [ ] Enseignements métier fondés sur les résultats
-
-Aucun résultat chiffré ni capture fictive n'est présenté.
+## Démarche
+Préparation des réservations, modèle et filtres, conception d'indicateurs de CA, occupation et annulation. Aucun résultat chiffré du fichier d'origine n’est publié avant validation des mesures DAX et de l'autorisation de diffusion.
