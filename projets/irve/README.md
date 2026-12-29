@@ -8,3 +8,8 @@
 4. Proposer des zones d'étude, sans confondre score et prévision de demande.
 
 Les chiffres et fichiers de détail de la formation ne sont pas mis en ligne avant vérification de leur provenance, des licences et des calculs natifs.
+
+## Maquette interactive
+[Ouvrir la démonstration web](https://portfolio-thierry-dinh.narada-walden77.chatgpt.site/demos/irve.html) · [Source HTML autonome](../../docs/demos/irve.html).
+
+Exploration des neuf communes prioritaires documentées dans la synthèse de formation, filtres et simulateur de pondération distinct du score historique. Les agrégats ne sont pas des données temps réel.

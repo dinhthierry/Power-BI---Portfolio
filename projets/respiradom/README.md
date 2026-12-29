@@ -5,3 +5,8 @@ Une note comparative Lyon/Bordeaux identifie 620 interventions enregistrées, 45
 
 ## Décisions
 Distinguer volumes, taux et qualité. Examiner les incohérences de dates avant de conclure à une productivité différente. Le rapport d'analyse secondaire ne démontre ni productivité du personnel ni causalité. Validation native du rapport Power BI à compléter.
+
+## Maquette interactive
+[Ouvrir la démonstration web](https://portfolio-thierry-dinh.narada-walden77.chatgpt.site/demos/respiradom.html) · [Source HTML autonome](../../docs/demos/respiradom.html).
+
+Trois vues : activité, patients et thérapies, qualité et décision. Les chiffres proviennent exclusivement des agrégats de l'exercice fictif 2024.

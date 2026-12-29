@@ -6,9 +6,9 @@ Portfolio Power BI, SQL, Python et analyse de la performance. Études de cas de 
 | --- | --- | --- |
 | [COS 360 — Fondation COS](projets/cos360/) | Démonstration indépendante, données synthétiques | [Rapport interactif](https://portfolio-thierry-dinh.narada-walden77.chatgpt.site/demos/cos360.html), DAX, Power Query, SQL, qualité |
 | [UrbanStay](projets/urbanstay/) | Exercice de formation ; prototype web fictif distinct | [Prototype web](https://portfolio-thierry-dinh.narada-walden77.chatgpt.site/demos/urbanstay.html), fiche |
-| [RespiraDom](projets/respiradom/) | Exercice fictif de formation et analyse complémentaire | Fiche et conclusions limitées |
-| [IRVE](projets/irve/) | Exercice de formation | Méthode de priorisation territoriale |
-| [AssurRisk](projets/assurrisk/) | Exercice de formation | Méthode d’intégration de données |
+| [RespiraDom](projets/respiradom/) | Exercice fictif de formation et analyse complémentaire | [Maquette interactive](https://portfolio-thierry-dinh.narada-walden77.chatgpt.site/demos/respiradom.html), fiche et analyse |
+| [IRVE](projets/irve/) | Exercice de formation | [Maquette interactive](https://portfolio-thierry-dinh.narada-walden77.chatgpt.site/demos/irve.html), priorisation et simulateur |
+| [AssurRisk](projets/assurrisk/) | Exercice de formation | [Maquette interactive](https://portfolio-thierry-dinh.narada-walden77.chatgpt.site/demos/assurrisk.html), pipeline et contrôles |
 
 **Site vitrine :** [Portfolio Data & Performance](https://portfolio-thierry-dinh.narada-walden77.chatgpt.site/) (accessible publiquement, sans compte).
 **Contact :** [LinkedIn](https://www.linkedin.com/in/thierry-dinh-b45664182/).
