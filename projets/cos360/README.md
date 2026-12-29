@@ -2,7 +2,7 @@
 
 **Maquette de pilotage sur données intégralement synthétiques** ; non affiliée, non validée et non commandée par la Fondation COS. Les chiffres ci-dessous décrivent exclusivement la simulation, jamais l'organisation réelle. Démonstration développée avec assistance IA.
 
-[Ouvrir la démonstration interactive](https://dinhthierry.github.io/Power-BI---Portfolio/demos/cos360.html) (après activation Pages).
+[Ouvrir la démonstration interactive](https://portfolio-thierry-dinh.narada-walden77.chatgpt.site/demos/cos360.html).
 
 ## Objectif
 Construire un pilotage commun à six directions : DG, finances, RH, établissements, qualité et DSI. Période janvier 2024 à novembre 2026 ; scénario de budget 2027 sans réalisé. 91 structures, 3 200 personnes fictives et 3 185 couples site-mois.
